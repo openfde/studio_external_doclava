@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d879d2a_88c80afc",
+        "filename": "src/com/google/doclava/ClassInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2013-06-06T17:16:05Z",
+      "side": 1,
+      "message": "I can\u0027t believe I\u0027m thinking this would be better as a do/while loop.",
+      "revId": "9b74fd157e41a39d50d69911e868aa84055c3110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
