@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7db419fc_a5c32480",
+        "filename": "src/com/google/doclava/ClassInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1022090
+      },
+      "writtenOn": "2013-06-06T17:25:11Z",
+      "side": 1,
+      "message": "I can change both this and implementsInterface to be a loop? Yay or nay?",
+      "parentUuid": "1d879d2a_285f1e5a",
+      "revId": "9b74fd157e41a39d50d69911e868aa84055c3110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d879d2a_88856a96",
         "filename": "src/com/google/doclava/ClassInfo.java",
         "patchSetId": 1
