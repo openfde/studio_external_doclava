@@ -1502,6 +1502,19 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     return false;
   }
 
+  /**
+   * Returns true if {@code cl} extends the class {@code ext}.
+   */
+  private boolean extendsClass(ClassInfo cl, String ext) {
+    if (cl.qualifiedName().equals(ext)) {
+      return true;
+    }
+    if (cl.mSuperclass != null && extendsClass(cl.mSuperclass, ext)) {
+      return true;
+    }
+    return false;
+  }
+
   public void addInterface(ClassInfo iface) {
     mRealInterfaces.add(iface);
   }
@@ -1719,15 +1732,16 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     }
 
     if (superclassName() != null) {
-      if (cl.superclassName() == null || !superclassName().equals(cl.superclassName())) {
+      if (!extendsClass(cl, superclassName())) {
         consistent = false;
         Errors.error(Errors.CHANGED_SUPERCLASS, cl.position(), "Class " + qualifiedName()
             + " superclass changed from " + superclassName() + " to " + cl.superclassName());
       }
     } else if (cl.superclassName() != null) {
+      // TODO: this isn't really an API change, because the class is still a subclass of Object.
       consistent = false;
       Errors.error(Errors.CHANGED_SUPERCLASS, cl.position(), "Class " + qualifiedName()
-          + " superclass changed from " + "null to " + cl.superclassName());
+          + " superclass changed from java.lang.Object to " + cl.superclassName());
     }
 
     return consistent;

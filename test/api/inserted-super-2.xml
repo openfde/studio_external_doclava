@@ -1,0 +1,7 @@
+<api>
+<package name="doclava.sample" >
+<class name="A" extends="java.lang.Object" abstract="false" static="false" final="false" deprecated="not deprecated" visibility="public" />
+<class name="B" extends="A" abstract="false" static="false" final="false" deprecated="not deprecated" visibility="public" />
+<class name="C" extends="B" abstract="false" static="false" final="false" deprecated="not deprecated" visibility="public" />
+</package>
+</api>
