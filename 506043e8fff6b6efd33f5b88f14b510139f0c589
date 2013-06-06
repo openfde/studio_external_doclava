@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7db419fc_05f098cb",
+        "filename": "test/doclava/ApiCheckTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1022090
+      },
+      "writtenOn": "2013-06-06T18:37:59Z",
+      "side": 1,
+      "message": "Extra spaces.",
+      "revId": "506043e8fff6b6efd33f5b88f14b510139f0c589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
