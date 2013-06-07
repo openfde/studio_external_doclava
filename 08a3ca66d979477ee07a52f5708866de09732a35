@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d131ddd_093329fc",
+        "filename": "src/com/google/doclava/Comment.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1021920
+      },
+      "writtenOn": "2013-06-07T08:02:53Z",
+      "side": 1,
+      "message": "Have you checked if it isn\u0027t a synchronization problem? Maybe the same instance of Comment is used in multiple threads. I think it could lead to NPE in some cases. Anyway I\u0027m not convinced that it\u0027s bug in java, but if you\u0027re right what about other functions (f.e. isDocOnly) that use mText.indexOf?",
+      "revId": "08a3ca66d979477ee07a52f5708866de09732a35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
