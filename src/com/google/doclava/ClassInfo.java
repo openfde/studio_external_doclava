@@ -17,7 +17,6 @@
 package com.google.doclava;
 
 import com.google.clearsilver.jsilver.data.Data;
-import com.sun.javadoc.ClassDoc;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -31,6 +30,8 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.Vector;
+
+import com.sun.javadoc.ClassDoc;
 
 public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Scoped, Resolvable {
   public static final Comparator<ClassInfo> comparator = new Comparator<ClassInfo>() {
@@ -1307,12 +1308,24 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     // from there.
     String[] nodes = className.split("\\.");
     ClassDoc cl = mClass;
-    for (String n : nodes) {
+
+    int N = nodes.length;
+    for (int i = 0; i < N; ++i) {
+      final String n = nodes[i];
+      if (n.isEmpty() && i == 0) {
+        // We skip over an empty classname component if it's at location 0. This is
+        // to deal with names like ".Inner". java7 will return a bogus ClassInfo when
+        // we call "findClass("") and the next iteration of the loop will throw a
+        // runtime exception.
+        continue;
+      }
+
       cl = cl.findClass(n);
       if (cl == null) {
         return null;
       }
     }
+
     return Converter.obtainClass(cl);
   }
 
