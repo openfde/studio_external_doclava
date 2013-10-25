@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "de8ee8b0_5ec1f5cd",
+        "filename": "src/com/google/doclava/Converter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2013-10-25T17:22:00Z",
+      "side": 1,
+      "message": "Ah right, I\u0027m not sure why I changed it - will revert.",
+      "parentUuid": "3e69c4a2_d93193ce",
+      "revId": "1f06cf5af0a9cfc25a1315d9ff384d05d02e2ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe62ccbe_b755c8cf",
         "filename": "src/com/google/doclava/Converter.java",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2013-10-25T15:54:13Z",
       "side": 1,
       "message": "is there a corresponding Sun bug for this?",
+      "revId": "1f06cf5af0a9cfc25a1315d9ff384d05d02e2ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ec09cbf_634c429e",
+        "filename": "src/com/google/doclava/Converter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2013-10-25T17:22:00Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a bug on the public tracker -  I\u0027ll file one.\n\nI was hoping to construct a reduced test case, but it\u0027s pretty hard.",
+      "parentUuid": "fe62ccbe_b755c8cf",
       "revId": "1f06cf5af0a9cfc25a1315d9ff384d05d02e2ded",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
