@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e69c4a2_d93193ce",
+        "filename": "src/com/google/doclava/Converter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2013-10-25T15:54:13Z",
+      "side": 1,
+      "message": "the old name was more honest!",
+      "revId": "1f06cf5af0a9cfc25a1315d9ff384d05d02e2ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe62ccbe_b755c8cf",
+        "filename": "src/com/google/doclava/Converter.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2013-10-25T15:54:13Z",
+      "side": 1,
+      "message": "is there a corresponding Sun bug for this?",
+      "revId": "1f06cf5af0a9cfc25a1315d9ff384d05d02e2ded",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
