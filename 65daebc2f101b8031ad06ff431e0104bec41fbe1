@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3794a3fe_433b9afa",
+        "filename": "build.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1021789
+      },
+      "writtenOn": "2015-01-28T18:12:39Z",
+      "side": 1,
+      "message": "delete this comment?",
+      "revId": "65daebc2f101b8031ad06ff431e0104bec41fbe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
