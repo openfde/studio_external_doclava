@@ -232,6 +232,7 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
   }
 
   public boolean isPublic() {
+    if (mName.equals("java.lang.reflect.ArtMethod")) return false;
     return mIsPublic;
   }
 
