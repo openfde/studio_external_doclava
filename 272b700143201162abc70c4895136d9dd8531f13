@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0da7a2c0_c3a59636",
+        "filename": "src/com/google/doclava/MethodInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1003723
+      },
+      "writtenOn": "2015-07-27T15:41:35Z",
+      "side": 1,
+      "message": "I assume this is to handle \"@param \u003cT\u003e\", but it might be worth an example comment for context",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 44
+      },
+      "revId": "272b700143201162abc70c4895136d9dd8531f13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
