@@ -17,10 +17,16 @@
 package com.google.doclava;
 
 import java.io.BufferedOutputStream;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -29,6 +35,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Scanner;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -445,10 +452,54 @@ public class Stubs {
 
   static void writeClassFile(PrintStream stream, HashSet<ClassInfo> notStrippable, ClassInfo cl) {
     PackageInfo pkg = cl.containingPackage();
+    if (cl.containingClass() == null) {
+        stream.print(parseLicenseHeader(cl.position()));
+    }
     if (pkg != null) {
       stream.println("package " + pkg.name() + ";");
     }
     writeClass(stream, notStrippable, cl);
+  }
+
+  private static String parseLicenseHeader(/* @Nonnull */ SourcePositionInfo positionInfo) {
+    if (positionInfo == null) {
+      throw new NullPointerException("positionInfo == null");
+    }
+
+    try {
+      return parseLicenseHeader(new FileInputStream(new File(positionInfo.file)));
+    } catch (IOException ioe) {
+      throw new RuntimeException("Unable to parse license header.", ioe);
+    }
+  }
+
+  /* @VisibleForTesting */
+  static String parseLicenseHeader(InputStream input) throws IOException {
+    StringBuilder builder = new StringBuilder(8192);
+    Scanner scanner = null;
+    try {
+      scanner = new Scanner(
+          new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8)));
+      String line;
+      while ((line = scanner.nextLine()) != null) {
+        // Use an extremely simple strategy for parsing license headers : assume that
+        // all file content before the first "package " or "import " directive is a license
+        // header. In some cases this might contain more than just the license header, but we
+        // don't care.
+        line = line.trim();
+        if (line.indexOf("package ") == 0 || line.indexOf("import ") == 0) {
+          break;
+        }
+        builder.append(line);
+        builder.append("\n");
+      }
+    } finally {
+      if (scanner != null) {
+        scanner.close();
+      }
+    }
+
+    return builder.toString();
   }
 
   static void writeClass(PrintStream stream, HashSet<ClassInfo> notStrippable, ClassInfo cl) {
