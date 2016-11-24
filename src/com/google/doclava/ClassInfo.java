@@ -569,9 +569,14 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
         }
       }
 
-      if (commentDeprecated != annotationDeprecated) {
+      // Check for deprecation mismatch only if containing class is "included".
+      // Otherwise we will generate fake warnings for (not "included") classes
+      // from jar files that had their comments stripped.
+      if (mContainingClass.isIncluded() && commentDeprecated != annotationDeprecated) {
         Errors.error(Errors.DEPRECATION_MISMATCH, position(), "Class " + qualifiedName()
-            + ": @Deprecated annotation and @deprecated comment do not match");
+            + ": @Deprecated annotation (" + (annotationDeprecated ? "" : "not ")
+            + "present) and @deprecated doc tag (" + (commentDeprecated ? "" : "not ")
+            + "present) do not match");
       }
 
       mIsDeprecated = commentDeprecated | annotationDeprecated;
