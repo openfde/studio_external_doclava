@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5056dcee_2f81694d",
+        "filename": "src/com/google/doclava/ClassInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-11-24T14:29:40Z",
+      "side": 1,
+      "message": "class",
+      "range": {
+        "startLine": 575,
+        "startChar": 82,
+        "endLine": 575,
+        "endChar": 88
+      },
+      "revId": "f942f4e661b7f798727598d9c7806f0348f90495",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b03478bf_ca00c3b6",
+        "filename": "src/com/google/doclava/FieldInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-11-24T14:29:40Z",
+      "side": 1,
+      "message": "field (or just change to \"element\" given all these things are subclasses AnnotatedElement in reflection)",
+      "range": {
+        "startLine": 119,
+        "startChar": 82,
+        "endLine": 119,
+        "endChar": 88
+      },
+      "revId": "f942f4e661b7f798727598d9c7806f0348f90495",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
