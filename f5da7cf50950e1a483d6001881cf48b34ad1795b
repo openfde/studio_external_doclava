@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5056dcee_6f6451f7",
+        "filename": "src/com/google/doclava/MethodInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-11-24T14:16:32Z",
+      "side": 1,
+      "message": "I think this comment only makes sense in the context of this review. People coming to this comment outside of this review will think we\u0027re documenting the if, but won\u0027t understand why we\u0027re talking about Included.\n\nSuggestion:\n\n// Check to see that the JavaDoc contains @deprecated AND\n// the method is marked as @Deprecated. Otherwise, warn.\n// Note: We only do this for \"included\" classes (i.e. those\n// we have source code for); we do not have comments for\n// classes from .class files but we do know whether a method\n// is marked as @Deprecated.",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 14
+      },
+      "revId": "f5da7cf50950e1a483d6001881cf48b34ad1795b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5056dcee_ef8e817f",
+        "filename": "src/com/google/doclava/MethodInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-11-24T14:16:32Z",
+      "side": 1,
+      "message": "Looks like you found FieldInfo - any others?",
+      "range": {
+        "startLine": 223,
+        "startChar": 28,
+        "endLine": 223,
+        "endChar": 48
+      },
+      "revId": "f5da7cf50950e1a483d6001881cf48b34ad1795b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
