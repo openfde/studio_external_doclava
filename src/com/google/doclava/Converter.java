@@ -614,49 +614,58 @@ public class Converter {
     @Override
     protected Object keyFor(Object o) {
       Type t = (Type) o;
-      String keyString = t.getClass().getName() + "/" + t.qualifiedTypeName() + t.dimension() + "/";
+      List<Object> key = new ArrayList<>();
+      key.add(t.getClass().getName());
+
+      // AnnotatedTypeImpl.toString() is insufficiently specific; see http://b/69104890
+      key.add(t.qualifiedTypeName() + t.dimension());
+
       if (t.asClassDoc() != null) {
-        keyString += t.asClassDoc().toString() + "/";
+        key.add(t.asClassDoc());
       } else {
-        keyString += "NoClassDoc//";
+        key.add("NoClassDoc/");
       }
       if (t.asParameterizedType() != null) {
-        keyString += t.asParameterizedType().toString() + "/";
+        key.add(t.asParameterizedType());
         if (t.asParameterizedType().typeArguments() != null) {
           for (Type ty : t.asParameterizedType().typeArguments()) {
-            keyString += ty.toString() + "/";
+            key.add(ty);
           }
         }
       } else {
-        keyString += "NoParameterizedType//";
+        key.add("NoParameterizedType/");
       }
       if (t.asTypeVariable() != null) {
-        keyString += t.asTypeVariable().toString() + "/";
+        key.add(t.asTypeVariable());
         if (t.asTypeVariable().bounds() != null) {
           for (Type ty : t.asTypeVariable().bounds()) {
-            keyString += ty.toString() + "/";
+            key.add(ty);
           }
         }
       } else {
-        keyString += "NoTypeVariable//";
+        key.add("NoTypeVariable/");
       }
       if (t.asWildcardType() != null) {
-        keyString += t.asWildcardType().toString() + "/";
+        key.add(t.asWildcardType());
         if (t.asWildcardType().superBounds() != null) {
           for (Type ty : t.asWildcardType().superBounds()) {
-            keyString += ty.toString() + "/";
+            key.add(ty);;
           }
         }
         if (t.asWildcardType().extendsBounds() != null) {
           for (Type ty : t.asWildcardType().extendsBounds()) {
-            keyString += ty.toString() + "/";
+            key.add(ty);
           }
         }
       } else {
-        keyString += "NoWildCardType//";
+        key.add("NoWildCardType/");
       }
 
-      return keyString;
+      StringBuilder sb = new StringBuilder();
+      for (Object keyComponent : key) {
+        sb.append(keyComponent).append("/");
+      }
+      return sb.toString();
     }
   };
 
