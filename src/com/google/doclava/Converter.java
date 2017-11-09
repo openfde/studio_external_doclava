@@ -614,7 +614,12 @@ public class Converter {
     @Override
     protected Object keyFor(Object o) {
       Type t = (Type) o;
-      String keyString = o.getClass().getName() + "/" + o.toString() + "/";
+      String keyString = t.getClass().getName() + "/" + t.qualifiedTypeName() + t.dimension() + "/";
+      if (t.asClassDoc() != null) {
+        keyString += t.asClassDoc().toString() + "/";
+      } else {
+        keyString += "NoClassDoc//";
+      }
       if (t.asParameterizedType() != null) {
         keyString += t.asParameterizedType().toString() + "/";
         if (t.asParameterizedType().typeArguments() != null) {
