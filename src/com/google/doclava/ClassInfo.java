@@ -2475,4 +2475,93 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
 
       return allResolved;
   }
+
+  /**
+   * Merge members of other class into this class
+   */
+  public void merge(ClassInfo other) {
+    if (this.equals(other)) {
+      for (MethodInfo mi : other.allConstructorsMap().values()) {
+        if (!allConstructorsMap().containsKey(mi.getHashableName())) {
+          addConstructor(mi.cloneForClass(this,
+              (new ClassTypePair(this, this.type())).getTypeArgumentMapping()));
+        }
+      }
+      for (MethodInfo mi : other.allMethods().values()) {
+        if (!allMethods().containsKey(mi.getHashableName())) {
+          addMethod(mi.cloneForClass(this,
+              (new ClassTypePair(this, this.type())).getTypeArgumentMapping()));
+        }
+      }
+      for (FieldInfo fi : other.allFields().values()) {
+        if (!allFields().containsKey(fi.name())) {
+          addField(fi.cloneForClass(this));
+        }
+      }
+      for (FieldInfo fi : other.allEnums().values()) {
+        if (!allEnums().containsKey(fi.name())) {
+          addEnumConstant(fi.cloneForClass(this));
+        }
+      }
+    }
+  }
+
+  public void removeConstructor(String hashableName) {
+    MethodInfo mi = mApiCheckConstructors.get(hashableName);
+    if (mi != null) {
+      mApiCheckConstructors.remove(hashableName);
+      mAllConstructors.remove(mi);
+      mConstructors = null;
+    }
+  }
+
+  public void removeMethod(String hashableName) {
+    MethodInfo mi = mApiCheckMethods.get(hashableName);
+    if (mi != null) {
+      mApiCheckMethods.remove(hashableName);
+      mAllSelfMethods.remove(mi);
+      mSelfMethods = null;
+    }
+  }
+
+  public void removeField(String name) {
+    FieldInfo fi = mApiCheckFields.get(name);
+    if (fi != null) {
+      mApiCheckFields.remove(name);
+      mAllSelfFields.remove(fi);
+      mSelfFields = null;
+    }
+  }
+
+  public void removeEnum(String name) {
+    FieldInfo fi = mApiCheckEnumConstants.get(name);
+    if (fi != null) {
+      mApiCheckEnumConstants.remove(name);
+      mEnumConstants.remove(fi);
+    }
+  }
+
+  public boolean isEmpty() {
+    return allConstructorsMap().isEmpty() && allMethods().isEmpty() && allFields().isEmpty()
+        && allEnums().isEmpty();
+  }
+
+  public void subtract(ClassInfo other) {
+    if (this.equals(other)) {
+      for (MethodInfo mi : other.allConstructorsMap().values()) {
+        // No need check the existence since it is done inside remove* methods
+        removeConstructor(mi.getHashableName());
+      }
+      for (MethodInfo mi : other.allMethods().values()) {
+        removeMethod(mi.getHashableName());
+      }
+      for (FieldInfo fi : other.allFields().values()) {
+        removeField(fi.name());
+      }
+      for (FieldInfo fi : other.allEnums().values()) {
+        removeEnum(fi.name());
+      }
+    }
+  }
+
 }

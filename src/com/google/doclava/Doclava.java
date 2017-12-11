@@ -183,6 +183,9 @@ public class Doclava {
     String apiFile = null;
     String removedApiFile = null;
     String exactApiFile = null;
+    String deletedApiFile = null;
+    String lastApiFile = null;
+    String lastRemovedApiFile = null;
     String debugStubsFile = "";
     HashSet<String> stubPackages = null;
     HashSet<String> stubImportPackages = null;
@@ -301,6 +304,10 @@ public class Doclava {
         removedApiFile = a[1];
       } else if (a[0].equals("-exactApi")) {
         exactApiFile = a[1];
+      } else if (a[0].equals("-deletedApi")) {
+        deletedApiFile = a[1];
+        lastApiFile = a[2];
+        lastRemovedApiFile = a[3];
       } else if (a[0].equals("-nodocs")) {
         generateDocs = false;
       } else if (a[0].equals("-noassets")) {
@@ -532,10 +539,9 @@ public class Doclava {
 
     // Stubs
     if (stubsDir != null || apiFile != null || proguardFile != null || removedApiFile != null
-        || exactApiFile != null) {
+        || exactApiFile != null || deletedApiFile != null) {
       Stubs.writeStubsAndApi(stubsDir, apiFile, proguardFile, removedApiFile, exactApiFile,
-          stubPackages,
-          stubImportPackages,
+          deletedApiFile, lastApiFile, lastRemovedApiFile, stubPackages, stubImportPackages,
           stubSourceOnly);
     }
 
@@ -827,6 +833,9 @@ public class Doclava {
     }
     if (option.equals("-exactApi")) {
       return 2;
+    }
+    if (option.equals("-deletedApi")) {
+      return 4;
     }
     if (option.equals("-nodocs")) {
       return 1;

@@ -18,6 +18,8 @@ package com.google.doclava.apicheck;
 
 import com.google.doclava.ClassInfo;
 import com.google.doclava.Errors;
+import com.google.doclava.FieldInfo;
+import com.google.doclava.MethodInfo;
 import com.google.doclava.PackageInfo;
 
 import java.util.ArrayList;
@@ -160,6 +162,15 @@ public class ApiInfo {
     }
   }
 
+  protected void removePackage(PackageInfo pInfo) {
+    for (ClassInfo cl : pInfo.allClasses().values()) {
+      mAllClasses.remove(cl.qualifiedName());
+    }
+
+    pInfo.setContainingApi(null);
+    mPackages.remove(pInfo.name());
+  }
+
   protected void resolveSuperclasses() {
     for (ClassInfo cl : mAllClasses.values()) {
       // java.lang.Object has no superclass
@@ -177,4 +188,34 @@ public class ApiInfo {
       }
     }
   }
+
+  /**
+   * Merge otherApi into this ApiInfo
+   */
+  public void merge(ApiInfo other) {
+    for (PackageInfo otherPkg : other.getPackages().values()) {
+      PackageInfo thisPkg = this.getPackages().get(otherPkg.name());
+      if (thisPkg != null) {
+        thisPkg.merge(otherPkg);
+      } else {
+        addPackage(otherPkg);
+      }
+    }
+  }
+
+  /**
+   * Subtract elements in otherApi from this ApiInfo
+   */
+  public void subtract(ApiInfo other) {
+    for (PackageInfo otherPkg : other.getPackages().values()) {
+      PackageInfo thisPkg = this.getPackages().get(otherPkg.name());
+      if (thisPkg != null) {
+        thisPkg.subtract(otherPkg);
+        if (thisPkg.isEmpty()) {
+          removePackage(thisPkg);
+        }
+      }
+    }
+  }
+
 }

@@ -410,6 +410,15 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
     mClasses.put(cls.name(), cls);
   }
 
+  public void removeClass(ClassInfo cls) {
+    cls.setPackage(null);
+    mClasses.remove(cls.name());
+  }
+
+  public boolean isEmpty() {
+    return mClasses.isEmpty();
+  }
+
   public HashMap<String, ClassInfo> allClasses() {
     return mClasses;
   }
@@ -548,4 +557,32 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
     }
     return consistent;
   }
+
+  public void merge(PackageInfo other) {
+    if (this.equals(other)) {
+      for (ClassInfo otherClass : other.allClasses().values()) {
+        ClassInfo thisClass = this.allClasses().get(otherClass.name());
+        if (thisClass != null) {
+          thisClass.merge(otherClass);
+        } else {
+          addClass(otherClass);
+        }
+      }
+    }
+  }
+
+  public void subtract(PackageInfo other) {
+    if (this.equals(other)) {
+      for (ClassInfo otherClass : other.allClasses().values()) {
+        ClassInfo thisClass = this.allClasses().get(otherClass.name());
+        if (thisClass != null) {
+          thisClass.subtract(otherClass);
+          if (thisClass.isEmpty()) {
+            removeClass(thisClass);
+          }
+        }
+      }
+    }
+  }
+
 }

@@ -41,14 +41,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import com.google.doclava.apicheck.ApiCheck;
+import com.google.doclava.apicheck.ApiInfo;
+import com.google.doclava.apicheck.ApiParseException;
+
 public class Stubs {
   public static void writeStubsAndApi(String stubsDir, String apiFile, String keepListFile,
-      String removedApiFile, String exactApiFile, HashSet<String> stubPackages,
-      HashSet<String> stubImportPackages,
+      String removedApiFile, String exactApiFile, String deletedApiFile, String lastApiFile,
+      String lastRemovedApiFile, HashSet<String> stubPackages, HashSet<String> stubImportPackages,
       boolean stubSourceOnly) {
     // figure out which classes we need
     final HashSet<ClassInfo> notStrippable = new HashSet<ClassInfo>();
@@ -57,6 +62,7 @@ public class Stubs {
     PrintStream keepListWriter = null;
     PrintStream removedApiWriter = null;
     PrintStream exactApiWriter = null;
+    PrintStream deletedApiWriter = null;
 
     if (apiFile != null) {
       try {
@@ -97,6 +103,17 @@ public class Stubs {
             new BufferedOutputStream(new FileOutputStream(exactApi)));
       } catch (FileNotFoundException e) {
         Errors.error(Errors.IO_ERROR, new SourcePositionInfo(exactApiFile, 0, 0),
+            "Cannot open file for write");
+      }
+    }
+    if (deletedApiFile != null) {
+      try {
+        File deletedApi = new File(deletedApiFile);
+        deletedApi.getParentFile().mkdirs();
+        deletedApiWriter = new PrintStream(
+            new BufferedOutputStream(new FileOutputStream(deletedApi)));
+      } catch (FileNotFoundException e) {
+        Errors.error(Errors.IO_ERROR, new SourcePositionInfo(deletedApiFile, 0, 0),
             "Cannot open file for write");
       }
     }
@@ -240,6 +257,21 @@ public class Stubs {
           new ApiPredicate().setIgnoreShown(ignoreShown).setMatchRemoved(true),
           new ApiPredicate().setIgnoreShown(true).setIgnoreRemoved(true));
       removedApiWriter.close();
+    }
+
+    // Write out the deleted API
+    if (deletedApiWriter != null) {
+      try {
+        ApiInfo lastApi = ApiCheck.parseApi(lastApiFile);
+        ApiInfo lastRemovedApi = ApiCheck.parseApi(lastRemovedApiFile);
+        ApiInfo currentApi = ApiCheck.parseApi(apiFile);
+        ApiInfo currentRemovedApi = ApiCheck.parseApi(removedApiFile);
+        writeDeletedApi(deletedApiWriter, lastApi, lastRemovedApi, currentApi, currentRemovedApi);
+      } catch (ApiParseException e) {
+        e.printStackTrace();
+        System.err.println("Error parsing API: " + e.toString());
+      }
+      deletedApiWriter.close();
     }
   }
 
@@ -1396,6 +1428,14 @@ public class Stubs {
       apiWriter.print(" {\n\n");
     }
 
+    writeClassApiInternal(apiWriter, cl, filterReference, constructors, methods, enums, fields);
+
+    return hasWrittenPackageHead;
+  }
+
+  private static void writeClassApiInternal(PrintStream apiWriter, ClassInfo cl,
+      Predicate<MemberInfo> filterReference, List<MethodInfo> constructors,
+      List<MethodInfo> methods, List<FieldInfo> enumConstants, List<FieldInfo> fields) {
     apiWriter.print("  ");
     apiWriter.print(cl.scope());
     if (cl.isStatic()) {
@@ -1441,22 +1481,19 @@ public class Stubs {
     }
 
     apiWriter.print(" {\n");
-
     for (MethodInfo mi : constructors) {
       writeConstructorApi(apiWriter, mi);
     }
     for (MethodInfo mi : methods) {
       writeMethodApi(apiWriter, mi);
     }
-    for (FieldInfo fi : enums) {
+    for (FieldInfo fi : enumConstants) {
       writeFieldApi(apiWriter, fi, "enum_constant");
     }
     for (FieldInfo fi : fields) {
       writeFieldApi(apiWriter, fi, "field");
     }
-
     apiWriter.print("  }\n\n");
-    return hasWrittenPackageHead;
   }
 
   private static void checkSystemPermissions(MethodInfo mi) {
@@ -1522,6 +1559,44 @@ public class Stubs {
       for (ParameterInfo param : params) {
         checkHiddenTypes(param.type(), method, filterReference);
       }
+    }
+  }
+
+  static void writeDeletedApi(PrintStream apiWriter,
+      ApiInfo lastApi, ApiInfo lastRemovedApi, ApiInfo currentApi, ApiInfo currentRemovedApi) {
+
+    lastApi.merge(lastRemovedApi);
+    currentApi.merge(currentRemovedApi);
+
+    // Find the ones in last API but not in current API. Those are the deleted APIs.
+    lastApi.subtract(currentApi);
+
+    for (PackageInfo pi : lastApi.getPackages().values().stream().sorted(PackageInfo.comparator)
+        .collect(Collectors.toList())) {
+      apiWriter.print("package ");
+      apiWriter.print(pi.qualifiedName());
+      apiWriter.print(" {\n\n");
+
+      for (ClassInfo ci : pi.allClasses().values().stream().sorted(ClassInfo.comparator)
+          .collect(Collectors.toList())) {
+        class YesPredicate implements Predicate<MemberInfo> {
+          @Override
+          public boolean test(MemberInfo t) {
+            return true;
+          }
+        }
+        writeClassApiInternal(apiWriter, ci, new YesPredicate(),
+            ci.allConstructorsMap().values().stream().sorted(MethodInfo.comparator)
+                .collect(Collectors.toList()),
+            ci.allMethods().values().stream().sorted(MethodInfo.comparator)
+                .collect(Collectors.toList()),
+            ci.allEnums().values().stream().sorted(FieldInfo.comparator)
+                .collect(Collectors.toList()),
+            ci.allFields().values().stream().sorted(FieldInfo.comparator)
+                .collect(Collectors.toList()));
+      }
+
+      apiWriter.print("}\n\n");
     }
   }
 
