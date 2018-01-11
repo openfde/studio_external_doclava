@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b766f68e_5cbfd7bb",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-01-11T20:04:40Z",
+      "side": 1,
+      "message": "Hrmn, can you not get what you want through the predicates themselves?  For example, the caller of this method should just be able to negate() the Predicate they\u0027re passing in, instead of taking this explicit boolean?\n\nThat is to say, Predicates alone should give you all the flexibility you need to emit the surfaces you want with no other flags being passed around.",
+      "revId": "0e7af1009dad7894ebcc6b57c9260028f149c22e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
