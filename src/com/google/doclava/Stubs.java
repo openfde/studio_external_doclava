@@ -44,12 +44,14 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import com.google.doclava.ClassInfo;
 
 public class Stubs {
   public static void writeStubsAndApi(String stubsDir, String apiFile, String keepListFile,
-      String removedApiFile, String exactApiFile, HashSet<String> stubPackages,
-      HashSet<String> stubImportPackages,
-      boolean stubSourceOnly) {
+      String removedApiFile, String exactApiFile, String privateApiFile, String privateDexApiFile,
+      HashSet<String> stubPackages, HashSet<String> stubImportPackages, boolean stubSourceOnly) {
     // figure out which classes we need
     final HashSet<ClassInfo> notStrippable = new HashSet<ClassInfo>();
     Collection<ClassInfo> all = Converter.allClasses();
@@ -57,6 +59,8 @@ public class Stubs {
     PrintStream keepListWriter = null;
     PrintStream removedApiWriter = null;
     PrintStream exactApiWriter = null;
+    PrintStream privateApiWriter = null;
+    PrintStream privateDexApiWriter = null;
 
     if (apiFile != null) {
       try {
@@ -97,6 +101,28 @@ public class Stubs {
             new BufferedOutputStream(new FileOutputStream(exactApi)));
       } catch (FileNotFoundException e) {
         Errors.error(Errors.IO_ERROR, new SourcePositionInfo(exactApiFile, 0, 0),
+            "Cannot open file for write");
+      }
+    }
+    if (privateApiFile != null) {
+      try {
+        File privateApi = new File(privateApiFile);
+        privateApi.getParentFile().mkdirs();
+        privateApiWriter = new PrintStream(
+            new BufferedOutputStream(new FileOutputStream(privateApi)));
+      } catch (FileNotFoundException e) {
+        Errors.error(Errors.IO_ERROR, new SourcePositionInfo(privateApiFile, 0, 0),
+            "Cannot open file for write");
+      }
+    }
+    if (privateDexApiFile != null) {
+      try {
+        File privateDexApi = new File(privateDexApiFile);
+        privateDexApi.getParentFile().mkdirs();
+        privateDexApiWriter = new PrintStream(
+            new BufferedOutputStream(new FileOutputStream(privateDexApi)));
+      } catch (FileNotFoundException e) {
+        Errors.error(Errors.IO_ERROR, new SourcePositionInfo(privateDexApiFile, 0, 0),
             "Cannot open file for write");
       }
     }
@@ -220,11 +246,12 @@ public class Stubs {
 
     final boolean ignoreShown = Doclava.showAnnotations.isEmpty();
 
+    Predicate apiFilterEmit = new ApiPredicate().setIgnoreShown(ignoreShown);
+    Predicate apiFilterReference = new ApiPredicate().setIgnoreShown(true);
+
     // Write out the current API
     if (apiWriter != null) {
-      writeApi(apiWriter, packages,
-          new ApiPredicate().setIgnoreShown(ignoreShown),
-          new ApiPredicate().setIgnoreShown(true));
+      writeApi(apiWriter, packages, apiFilterEmit, apiFilterReference, false);
       apiWriter.close();
     }
 
@@ -238,8 +265,21 @@ public class Stubs {
     if (removedApiWriter != null) {
       writeApi(removedApiWriter, allClassesByPackage,
           new ApiPredicate().setIgnoreShown(ignoreShown).setMatchRemoved(true),
-          new ApiPredicate().setIgnoreShown(true).setIgnoreRemoved(true));
+          new ApiPredicate().setIgnoreShown(true).setIgnoreRemoved(true),
+          false);
       removedApiWriter.close();
+    }
+
+    // Write out the private API
+    if (privateApiWriter != null) {
+      writeApi(privateApiWriter, packages, apiFilterEmit, apiFilterReference, true);
+      privateApiWriter.close();
+    }
+
+    // Write out the private API as dex signatures
+    if (privateDexApiWriter != null) {
+      writeDexApi(privateDexApiWriter, packages, apiFilterEmit, apiFilterReference);
+      privateDexApiWriter.close();
     }
   }
 
@@ -1316,8 +1356,48 @@ public class Stubs {
     }
   }
 
+  private static ApiList generateApiList(ClassInfo cl, Predicate<MemberInfo> filterEmit,
+      Predicate<MemberInfo> filterReference, boolean complementSet) {
+    ApiList list = new ApiList();
+
+    // Constructors and enums are collected using a simple filter(). If we are
+    // generating the set's complement, simply negate filterEmit.
+    Predicate<MemberInfo> effectiveFilterEmit = complementSet ? filterEmit.negate() : filterEmit;
+    list.mConstructors = cl.getExhaustiveConstructors().stream()
+        .filter(effectiveFilterEmit)
+        .sorted(MethodInfo.comparator).collect(Collectors.toList());
+    list.mEnums = cl.getExhaustiveEnumConstants().stream()
+        .filter(effectiveFilterEmit)
+        .sorted(FieldInfo.comparator).collect(Collectors.toList());
+
+    // Filtering of methods and fields does uses more complex predicates. If we
+    // are generating the set's complement, emit the normal lists first and then
+    // subtract it from the exhaustive lists.
+    Stream<MethodInfo> methodsStream = cl.filteredMethods(filterEmit).stream();
+    if (!complementSet) {
+      methodsStream = methodsStream.filter(new ElidingPredicate(filterReference));
+    }
+    List<MethodInfo> methodsList = methodsStream
+        .sorted(MethodInfo.comparator).collect(Collectors.toList());
+    List<FieldInfo> fieldsList = cl.filteredFields(filterEmit).stream()
+        .sorted(FieldInfo.comparator).collect(Collectors.toList());
+
+    if (complementSet) {
+      list.mMethods = new ArrayList<MethodInfo>(cl.getExhaustiveMethods());
+      list.mMethods.removeAll(methodsList);
+      list.mFields = new ArrayList<FieldInfo>(cl.getExhaustiveFields());
+      list.mFields.removeAll(fieldsList);
+    } else {
+      list.mMethods = methodsList;
+      list.mFields = fieldsList;
+    }
+
+    return list;
+  }
+
   static void writeApi(PrintStream apiWriter, Map<PackageInfo, List<ClassInfo>> classesByPackage,
-      Predicate<MemberInfo> filterEmit, Predicate<MemberInfo> filterReference) {
+      Predicate<MemberInfo> filterEmit, Predicate<MemberInfo> filterReference,
+      boolean emitPrivateApi) {
     for (PackageInfo pkg : classesByPackage.keySet().stream().sorted(PackageInfo.comparator)
         .collect(Collectors.toList())) {
       if (pkg.name().equals(PackageInfo.DEFAULT_PACKAGE)) continue;
@@ -1326,7 +1406,7 @@ public class Stubs {
       for (ClassInfo clazz : classesByPackage.get(pkg).stream().sorted(ClassInfo.comparator)
           .collect(Collectors.toList())) {
         hasWrittenPackageHead = writeClassApi(apiWriter, clazz, filterEmit, filterReference,
-            hasWrittenPackageHead);
+            emitPrivateApi, hasWrittenPackageHead);
       }
 
       if (hasWrittenPackageHead) {
@@ -1335,29 +1415,44 @@ public class Stubs {
     }
   }
 
+  static void writeDexApi(PrintStream apiWriter, Map<PackageInfo, List<ClassInfo>> classesByPackage,
+      Predicate<MemberInfo> filterEmit, Predicate<MemberInfo> filterReference) {
+    for (PackageInfo pkg : classesByPackage.keySet().stream().sorted(PackageInfo.comparator)
+        .collect(Collectors.toList())) {
+      if (pkg.name().equals(PackageInfo.DEFAULT_PACKAGE)) continue;
+
+      for (ClassInfo clazz : classesByPackage.get(pkg).stream().sorted(ClassInfo.comparator)
+          .collect(Collectors.toList())) {
+        writeClassDexApi(apiWriter, clazz, filterEmit, filterReference);
+      }
+    }
+  }
+
+  static class ApiList {
+    public List<MethodInfo> mConstructors = null;
+    public List<MethodInfo> mMethods = null;
+    public List<FieldInfo> mEnums = null;
+    public List<FieldInfo> mFields = null;
+
+    public boolean isEmpty() {
+      return mConstructors.isEmpty() && mMethods.isEmpty() && mEnums.isEmpty() && mFields.isEmpty();
+    }
+  }
+
   /**
    * Write the removed members of the class to removed.txt
    */
   private static boolean writeClassApi(PrintStream apiWriter, ClassInfo cl,
       Predicate<MemberInfo> filterEmit, Predicate<MemberInfo> filterReference,
-      boolean hasWrittenPackageHead) {
+      boolean emitPrivateApi, boolean hasWrittenPackageHead) {
 
-    List<MethodInfo> constructors = cl.getExhaustiveConstructors().stream().filter(filterEmit)
-        .sorted(MethodInfo.comparator).collect(Collectors.toList());
-    List<MethodInfo> methods = cl.filteredMethods(filterEmit).stream()
-        .filter(new ElidingPredicate(filterReference))
-        .sorted(MethodInfo.comparator).collect(Collectors.toList());
-    List<FieldInfo> enums = cl.getExhaustiveEnumConstants().stream().filter(filterEmit)
-        .sorted(FieldInfo.comparator).collect(Collectors.toList());
-    List<FieldInfo> fields = cl.filteredFields(filterEmit).stream()
-        .sorted(FieldInfo.comparator).collect(Collectors.toList());
-
-    final boolean classEmpty = (constructors.isEmpty() && methods.isEmpty() && enums.isEmpty()
-        && fields.isEmpty());
+    ApiList apiList = generateApiList(cl, filterEmit, filterReference, emitPrivateApi);
     final boolean emit;
-    if (filterEmit.test(cl.asMemberInfo())) {
+    if (emitPrivateApi) {
+      emit = !apiList.isEmpty();
+    } else if (filterEmit.test(cl.asMemberInfo())) {
       emit = true;
-    } else if (!classEmpty) {
+    } else if (!apiList.isEmpty()) {
       emit = filterReference.test(cl.asMemberInfo());
     } else {
       emit = false;
@@ -1366,27 +1461,29 @@ public class Stubs {
       return hasWrittenPackageHead;
     }
 
-    // Look for Android @SystemApi exposed outside the normal SDK; we require
-    // that they're protected with a system permission.
-    if (Doclava.android && Doclava.showAnnotations.contains("android.annotation.SystemApi")) {
-      boolean systemService = "android.content.pm.PackageManager".equals(cl.qualifiedName());
-      for (AnnotationInstanceInfo a : cl.annotations()) {
-        if (a.type().qualifiedNameMatches("android", "annotation.SystemService")) {
-          systemService = true;
+    if (!emitPrivateApi) {
+      // Look for Android @SystemApi exposed outside the normal SDK; we require
+      // that they're protected with a system permission.
+      if (Doclava.android && Doclava.showAnnotations.contains("android.annotation.SystemApi")) {
+        boolean systemService = "android.content.pm.PackageManager".equals(cl.qualifiedName());
+        for (AnnotationInstanceInfo a : cl.annotations()) {
+          if (a.type().qualifiedNameMatches("android", "annotation.SystemService")) {
+            systemService = true;
+          }
+        }
+        if (systemService) {
+          for (MethodInfo mi : apiList.mMethods) {
+            checkSystemPermissions(mi);
+          }
         }
       }
-      if (systemService) {
-        for (MethodInfo mi : methods) {
-          checkSystemPermissions(mi);
-        }
-      }
-    }
 
-    for (MethodInfo method : methods) {
-      checkHiddenTypes(method, filterReference);
-    }
-    for (FieldInfo field : fields) {
-      checkHiddenTypes(field, filterReference);
+      for (MethodInfo method : apiList.mMethods) {
+        checkHiddenTypes(method, filterReference);
+      }
+      for (FieldInfo field : apiList.mFields) {
+        checkHiddenTypes(field, filterReference);
+      }
     }
 
     if (!hasWrittenPackageHead) {
@@ -1442,21 +1539,38 @@ public class Stubs {
 
     apiWriter.print(" {\n");
 
-    for (MethodInfo mi : constructors) {
+    for (MethodInfo mi : apiList.mConstructors) {
       writeConstructorApi(apiWriter, mi);
     }
-    for (MethodInfo mi : methods) {
+    for (MethodInfo mi : apiList.mMethods) {
       writeMethodApi(apiWriter, mi);
     }
-    for (FieldInfo fi : enums) {
+    for (FieldInfo fi : apiList.mEnums) {
       writeFieldApi(apiWriter, fi, "enum_constant");
     }
-    for (FieldInfo fi : fields) {
+    for (FieldInfo fi : apiList.mFields) {
       writeFieldApi(apiWriter, fi, "field");
     }
 
     apiWriter.print("  }\n\n");
     return hasWrittenPackageHead;
+  }
+
+  private static void writeClassDexApi(PrintStream apiWriter, ClassInfo cl,
+      Predicate<MemberInfo> filterEmit, Predicate<MemberInfo> filterReference) {
+    ApiList apiList = generateApiList(cl, filterEmit, filterReference, true);
+    for (MethodInfo mi : apiList.mConstructors) {
+      writeMethodDexApi(apiWriter, cl, mi);
+    }
+    for (MethodInfo mi : apiList.mMethods) {
+      writeMethodDexApi(apiWriter, cl, mi);
+    }
+    for (FieldInfo fi : apiList.mEnums) {
+      writeFieldDexApi(apiWriter, cl, fi);
+    }
+    for (FieldInfo fi : apiList.mFields) {
+      writeFieldDexApi(apiWriter, cl, fi);
+    }
   }
 
   private static void checkSystemPermissions(MethodInfo mi) {
@@ -1612,6 +1726,23 @@ public class Stubs {
     apiWriter.print(";\n");
   }
 
+  static void writeMethodDexApi(PrintStream apiWriter, ClassInfo cl, MethodInfo mi) {
+    apiWriter.print(toDexType(cl.qualifiedName()));
+    apiWriter.print("->");
+    if (mi.returnType() == null) {
+      apiWriter.print("<init>");
+    } else {
+      apiWriter.print(mi.name());
+    }
+    writeParametersDexApi(apiWriter, mi, mi.parameters());
+    if (mi.returnType() == null) {
+      apiWriter.print("V");
+    } else {
+      apiWriter.print(toDexType(mi.returnType().qualifiedTypeName()));
+    }
+    apiWriter.print("\n");
+  }
+
   static void writeParametersApi(PrintStream apiWriter, MethodInfo method,
       ArrayList<ParameterInfo> params) {
     apiWriter.print("(");
@@ -1626,6 +1757,21 @@ public class Stubs {
         apiWriter.print(" ");
         apiWriter.print(pi.name());
       }
+    }
+
+    apiWriter.print(")");
+  }
+
+  static void writeParametersDexApi(PrintStream apiWriter, MethodInfo method,
+      ArrayList<ParameterInfo> params) {
+    apiWriter.print("(");
+
+    for (ParameterInfo pi : params) {
+      String typeName = pi.type().qualifiedTypeName();
+      if (method.isVarArgs() && pi == params.get(params.size() - 1)) {
+        typeName += "[]";
+      }
+      apiWriter.print(toDexType(typeName));
     }
 
     apiWriter.print(")");
@@ -1674,7 +1820,7 @@ public class Stubs {
     }
 
     apiWriter.print(" ");
-    apiWriter.print(fi.type().fullName());
+    apiWriter.print(fi.type().fullName(fi.typeVariables()));
 
     apiWriter.print(" ");
     apiWriter.print(fi.name());
@@ -1699,6 +1845,15 @@ public class Stubs {
       }
     }
 
+    apiWriter.print("\n");
+  }
+
+  static void writeFieldDexApi(PrintStream apiWriter, ClassInfo cl, FieldInfo fi) {
+    apiWriter.print(toDexType(cl.qualifiedName()));
+    apiWriter.print("->");
+    apiWriter.print(fi.name());
+    apiWriter.print(":");
+    apiWriter.print(toDexType(fi.type().qualifiedTypeName()));
     apiWriter.print("\n");
   }
 
@@ -1861,6 +2016,39 @@ public class Stubs {
       pos = pos + 1;
     }
     return name;
+  }
+
+  static String toDexType(String type) {
+    String arrayPrefix = "";
+    while (type.endsWith("[]")) {
+      arrayPrefix = arrayPrefix + "[";
+      type = type.substring(0, type.length() - 2);
+    }
+
+    final String baseType;
+    if (type.equals("void")) {
+      baseType = "V";
+    } else if (type.equals("byte")) {
+      baseType = "B";
+    } else if (type.equals("boolean")) {
+      baseType = "Z";
+    } else if (type.equals("char")) {
+      baseType = "C";
+    } else if (type.equals("short")) {
+      baseType = "S";
+    } else if (type.equals("int")) {
+      baseType = "I";
+    } else if (type.equals("long")) {
+      baseType = "L";
+    } else if (type.equals("float")) {
+      baseType = "F";
+    } else if (type.equals("double")) {
+      baseType = "D";
+    } else {
+      baseType = "L" + to$Class(type).replace(".", "/") + ";";
+    }
+
+    return arrayPrefix + baseType;
   }
 
   static String getCleanTypeName(TypeInfo t) {
