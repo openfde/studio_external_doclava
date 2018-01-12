@@ -16,6 +16,24 @@
       "revId": "0e7af1009dad7894ebcc6b57c9260028f149c22e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375b7be9_86deecd2",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-01-12T00:41:40Z",
+      "side": 1,
+      "message": "I was hoping that would be the case, but I think the logic does not apply to negative predicates for method filtering. I\u0027ll try to write it using predicates, so bear with me. The implementation is:\n\n  methods \u003d cl.filteredMethods(filterEmit).stream().filter(\n    new ElidingPredicate(filterReference)).collect();\n\nI exclude the ElidingPredicate because we want to find the complement of the set of all public APIs. Written as a set, public methods are:\n\n  methods \u003d { m ∈ cl.filteredMethods(filterEmit) }\n\nExpanding the definitions:\n\n  methods \u003d { m ∈ cl.getExhaustiveMethods() s.t. \n              filterEmit.test(m) || \n              m.findPredicateOverriddenMethod(filterEmit) }\n          \u003d { m ∈ cl.getExhaustiveMethods() s.t. \n              filterEmit.test(m) || \n              (∃ m2 . m2.overrides(m) \u0026\u0026 filterEmit.test(m2)) }\n\nFrom that it\u0027s obvious that the complement set is in fact not equal to just using the negation of filterEmit:\n\n  complement(methods) \n    \u003d { m ∈ cl.getExhaustiveMethods() s.t. \n        filterEmit.negate().test(m) \u0026\u0026 \n        !m.findPredicateOverriddenMethod(filterEmit) }\n    \u003d { m ∈ cl.getExhaustiveMethods() s.t. \n        filterEmit.negate().test(m) \u0026\u0026\n        (∀ m2 . !m2.overrides(m) || filterEmit.negate().test(m2)) }\n\nAn example of a misclassified method is `android.graphics.Canvas.isHardwareAccelerated()`. It is public but overrides a public method inside an abstract class `BaseCanvas`. It therefore satisfies \n\n  m.findPredicateOverriddenMethod(filterEmit.negate())\n\nbut does not belong to the complement set.\n\nHope this makes sense. A similar problem applies to filteredFields and we need `emitPrivateApi` to decide other things like when to check hidden types.",
+      "parentUuid": "b766f68e_5cbfd7bb",
+      "revId": "0e7af1009dad7894ebcc6b57c9260028f149c22e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
