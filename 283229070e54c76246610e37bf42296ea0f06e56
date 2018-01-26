@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4c88bfd1_1882c41b",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-01-26T16:53:32Z",
+      "side": 1,
+      "message": "You are very observant. It\u0027s been fixed in go/aog/595573",
+      "parentUuid": "a2e6e533_afe58bdc",
+      "revId": "283229070e54c76246610e37bf42296ea0f06e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "288dbb21_adbab68c",
         "filename": "src/com/google/doclava/TypeInfo.java",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "283229070e54c76246610e37bf42296ea0f06e56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca709089_bb5b114c",
+        "filename": "src/com/google/doclava/TypeInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-01-26T16:53:32Z",
+      "side": 1,
+      "message": "Looks like you\u0027re right, that is my misunderstanding. go/aog/601654",
+      "parentUuid": "288dbb21_adbab68c",
+      "revId": "283229070e54c76246610e37bf42296ea0f06e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
