@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2e6e533_afe58bdc",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2035,
+      "author": {
+        "id": 1004689
+      },
+      "writtenOn": "2018-01-26T16:27:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \"J\"?",
+      "revId": "283229070e54c76246610e37bf42296ea0f06e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288dbb21_adbab68c",
+        "filename": "src/com/google/doclava/TypeInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1004689
+      },
+      "writtenOn": "2018-01-26T16:27:33Z",
+      "side": 1,
+      "message": "What if it\u0027s an array like String[]? In that case we have dimension (like \"[]\") isn\u0027t included in the dexname - which means that the new toSlash method won\u0027t see the array dimensions and convert it with [ prefixes.",
+      "revId": "283229070e54c76246610e37bf42296ea0f06e56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
