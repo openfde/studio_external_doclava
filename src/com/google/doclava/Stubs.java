@@ -47,7 +47,7 @@ import java.util.stream.Collectors;
 
 public class Stubs {
   public static void writeStubsAndApi(String stubsDir, String apiFile, String keepListFile,
-      String removedApiFile, String exactApiFile, String privateApiFile, String privateDexApiFile,
+      String removedApiFile, String exactApiFile, String privateDexApiFile,
       HashSet<String> stubPackages, HashSet<String> stubImportPackages, boolean stubSourceOnly) {
     // figure out which classes we need
     final HashSet<ClassInfo> notStrippable = new HashSet<ClassInfo>();
@@ -57,7 +57,6 @@ public class Stubs {
     PrintStream keepListWriter = null;
     PrintStream removedApiWriter = null;
     PrintStream exactApiWriter = null;
-    PrintStream privateApiWriter = null;
     PrintStream privateDexApiWriter = null;
 
     if (apiFile != null) {
@@ -99,17 +98,6 @@ public class Stubs {
             new BufferedOutputStream(new FileOutputStream(exactApi)));
       } catch (FileNotFoundException e) {
         Errors.error(Errors.IO_ERROR, new SourcePositionInfo(exactApiFile, 0, 0),
-            "Cannot open file for write");
-      }
-    }
-    if (privateApiFile != null) {
-      try {
-        File privateApi = new File(privateApiFile);
-        privateApi.getParentFile().mkdirs();
-        privateApiWriter = new PrintStream(
-            new BufferedOutputStream(new FileOutputStream(privateApi)));
-      } catch (FileNotFoundException e) {
-        Errors.error(Errors.IO_ERROR, new SourcePositionInfo(privateApiFile, 0, 0),
             "Cannot open file for write");
       }
     }
@@ -239,7 +227,7 @@ public class Stubs {
       }
     }
 
-    if (privateApiWriter != null || privateDexApiWriter != null || removedApiWriter != null) {
+    if (privateDexApiWriter != null || removedApiWriter != null) {
       allClassesByPackage = Converter.allClasses().stream()
           // Make sure that the files only contains information from the required packages.
           .filter(ci -> stubPackages == null
@@ -249,20 +237,13 @@ public class Stubs {
 
     final boolean ignoreShown = Doclava.showUnannotated;
 
-    FilterPredicate apiFilter = new FilterPredicate(new ApiPredicate().setIgnoreShown(ignoreShown));
-    ApiPredicate apiReference = new ApiPredicate().setIgnoreShown(true);
-    Predicate<MemberInfo> apiEmit = apiFilter.and(new ElidingPredicate(apiReference));
-
-    Predicate<MemberInfo> privateEmit = apiFilter.negate();
-    Predicate<MemberInfo> privateReference = (x -> true);
-
-    FilterPredicate removedFilter =
-        new FilterPredicate(new ApiPredicate().setIgnoreShown(ignoreShown).setMatchRemoved(true));
-    ApiPredicate removedReference = new ApiPredicate().setIgnoreShown(true).setIgnoreRemoved(true);
-    Predicate<MemberInfo> removedEmit = removedFilter.and(new ElidingPredicate(removedReference));
-
     // Write out the current API
     if (apiWriter != null) {
+      FilterPredicate apiFilter = new FilterPredicate(
+              new ApiPredicate().setIgnoreShown(ignoreShown), false);
+      ApiPredicate apiReference = new ApiPredicate().setIgnoreShown(true);
+      Predicate<MemberInfo> apiEmit = apiFilter.and(new ElidingPredicate(apiReference));
+
       writeApi(apiWriter, packages, apiEmit, apiReference);
       apiWriter.close();
     }
@@ -273,20 +254,25 @@ public class Stubs {
       keepListWriter.close();
     }
 
-    // Write out the private API
-    if (privateApiWriter != null) {
-      writeApi(privateApiWriter, allClassesByPackage, privateEmit, privateReference);
-      privateApiWriter.close();
-    }
-
-    // Write out the private API
+    // Write out the private dex API
     if (privateDexApiWriter != null) {
+      Predicate<MemberInfo> privateFilter = new FilterPredicate(
+              new ApiPredicate().setIgnoreShown(ignoreShown), true);
+      Predicate<MemberInfo> privateEmit = privateFilter.negate();
+      Predicate<MemberInfo> privateReference = (x -> true);
+
       writeDexApi(privateDexApiWriter, allClassesByPackage, privateEmit);
       privateDexApiWriter.close();
     }
 
     // Write out the removed API
     if (removedApiWriter != null) {
+      FilterPredicate removedFilter = new FilterPredicate(
+          new ApiPredicate().setIgnoreShown(ignoreShown).setMatchRemoved(true), false);
+      ApiPredicate removedReference =
+          new ApiPredicate().setIgnoreShown(true).setIgnoreRemoved(true);
+      Predicate<MemberInfo> removedEmit = removedFilter.and(new ElidingPredicate(removedReference));
+
       writeApi(removedApiWriter, allClassesByPackage, removedEmit, removedReference);
       removedApiWriter.close();
     }
@@ -1367,9 +1353,11 @@ public class Stubs {
 
   public static class FilterPredicate implements Predicate<MemberInfo> {
     private final Predicate<MemberInfo> wrapped;
+    private final boolean allowDeclaredInSubclass;
 
-    public FilterPredicate(Predicate<MemberInfo> wrapped) {
+    public FilterPredicate(Predicate<MemberInfo> wrapped, boolean allowDeclaredInSubclass) {
       this.wrapped = wrapped;
+      this.allowDeclaredInSubclass = allowDeclaredInSubclass;
     }
 
     @Override
@@ -1378,11 +1366,30 @@ public class Stubs {
         return true;
       } else if (member instanceof MethodInfo) {
         MethodInfo method = (MethodInfo) member;
-        return method.returnType() != null &&  // not a constructor
-               method.findPredicateOverriddenMethod(wrapped) != null;
-      } else {
-        return false;
+        if (method.returnType() != null) {  // not a constructor
+          // Check if the method overrides a method which matches the predicate.
+          if (method.findPredicateOverriddenMethod(wrapped) != null) {
+            return true;
+          }
+
+          // Check if there is a matching subclass which declares a method with
+          // the same name and signature.
+          // Example:
+          //  - ClassA defines foo()
+          //  - ClassB extends ClassA implements IfaceC
+          //  - ClassB does not override foo()
+          //  - IfaceC declares foo()
+          //  - ClassA and ClassA.foo() do not match `wrapped`
+          //  - ClassB, IfaceC and IfaceC.foo() match `wrapped`
+          //  At runtime, ClassB.foo() resolves to ClassA.foo(). ClassA.foo()
+          //  should implicitly match `wrapped`.
+          if (allowDeclaredInSubclass &&
+                  method.findPredicateMethodDeclarationInSubclasses(wrapped) != null) {
+            return true;
+          }
+        }
       }
+      return false;
     }
   }
 

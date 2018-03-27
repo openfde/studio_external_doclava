@@ -858,6 +858,18 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     return classes;
   }
 
+  public List<ClassInfo> realSubclasses() {
+    if (mRealSubclasses == null) {
+      mRealSubclasses = new ArrayList<ClassInfo>();
+      for (ClassInfo cl : Converter.rootClasses()) {
+        if (cl.realSuperclass() != null && cl.realSuperclass().equals(this)) {
+          mRealSubclasses.add(cl);
+        }
+      }
+    }
+    return mRealSubclasses;
+  }
+
   /**
    * Return superclass matching the given predicate. When a superclass doesn't
    * match, we'll keep crawling up the tree until we find someone who matches.
@@ -1994,6 +2006,7 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
   private ArrayList<FieldInfo> mFields;
   private ArrayList<TypeInfo> mTypeParameters;
   private ArrayList<MethodInfo> mHiddenMethods;
+  private ArrayList<ClassInfo> mRealSubclasses;
   private Boolean mHidden = null;
   private Boolean mRemoved = null;
   private Boolean mCheckLevel = null;

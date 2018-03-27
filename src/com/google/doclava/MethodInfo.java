@@ -149,6 +149,64 @@ public class MethodInfo extends MemberInfo implements AbstractMethodInfo, Resolv
     return null;
   }
 
+  public MethodInfo findPredicateMethodDeclarationInSubclasses(Predicate<MemberInfo> predicate) {
+    if (mReturnType == null) {
+      // ctor
+      return null;
+    }
+
+    if (isAbstract()) {
+      // This only makes sense for non-abstract methods.
+      return null;
+    }
+
+    LinkedList<ClassInfo> queue = new LinkedList<ClassInfo>(containingClass().realSubclasses());
+    while (!queue.isEmpty()) {
+      ClassInfo clazz = queue.removeFirst();
+
+      // Check that the subclass matches the predicate.
+      if (predicate.test(clazz.asMemberInfo())) {
+
+        // Check that the subclass does not redefine this method.
+        boolean found_redefine = false;
+        for (MethodInfo method : clazz.allSelfMethods()) {
+          if (equals(method) && !method.isStatic() && predicate.test(method)) {
+            // Found a definition of a method with the same name which hides this
+            // method. It could be an abstract method, but then all subclasses have
+            // to define it. Either way, do not continue to explore this subtree.
+            found_redefine = true;
+            break;
+          }
+        }
+        if (found_redefine) {
+          continue;
+        }
+
+        // Check the interfaces of this subclass for matching method declaration.
+        for (ClassInfo iface : clazz.realInterfaces()) {
+          if (predicate.test(iface.asMemberInfo())) {
+            for (MethodInfo method : iface.methods()) {
+              if (equals(method) && !method.isStatic() && predicate.test(method)) {
+                // Found a matching non-default interface method and the interface is
+                // implemented by a direct successor of the class that contains this
+                // method. We found a match.
+                // It does not matter if this is a default method because the inherited
+                // method takes precedence during method resolution.
+                return method;
+              }
+            }
+          }
+        }
+      }
+
+      // Add all subclasses to the queue and continue.
+      queue.addAll(clazz.realSubclasses());
+    }
+
+    // No matching declaration found.
+    return null;
+  }
+
   public ClassInfo findRealOverriddenClass(String name, String signature) {
     if (mReturnType == null) {
       // ctor
