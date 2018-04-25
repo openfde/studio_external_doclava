@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00412e44_4f03faa4",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2018-04-25T10:19:31Z",
+      "side": 1,
+      "message": "There seems to be an awful lot of duplicated code in this method. Would be worth extracting out the code for opening a file to write into a separate method. Would suggest that you do that as a separate change (before or after).",
+      "revId": "f526f816f214954574006e405dc2e3cdf8cb4842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7f556f_99344e79",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2018-04-25T10:19:31Z",
+      "side": 1,
+      "message": "Why exclude cloned members?",
+      "revId": "f526f816f214954574006e405dc2e3cdf8cb4842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
