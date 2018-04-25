@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "80bd0548_aeda2822",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-04-25T10:28:29Z",
+      "side": 1,
+      "message": "Agreed. I would not do it in this change, however, simply because it will need to be cherry-picked into pi-dev. Rather not do anything radical there.",
+      "parentUuid": "00412e44_4f03faa4",
+      "revId": "f526f816f214954574006e405dc2e3cdf8cb4842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f7f556f_99344e79",
         "filename": "src/com/google/doclava/Stubs.java",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2018-04-25T10:19:31Z",
       "side": 1,
       "message": "Why exclude cloned members?",
+      "revId": "f526f816f214954574006e405dc2e3cdf8cb4842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c48a37d_9eb87242",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-04-25T10:28:29Z",
+      "side": 1,
+      "message": "That\u0027s part of the DEX API printing - the DEX signatures are used to label an actual field/method in the framework, so if they\u0027re a clone, the labeling will fail as it can\u0027t find the class member.\n\nI think it should just be ANDed automatically in writeDexApi(), but Jeff wanted to make the predicates explicit.",
+      "parentUuid": "5f7f556f_99344e79",
       "revId": "f526f816f214954574006e405dc2e3cdf8cb4842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
