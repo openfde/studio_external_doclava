@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d4161a1_4195fbed",
+        "filename": "src/com/google/doclava/SeeTagInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2018-06-14T17:22:31Z",
+      "side": 1,
+      "message": "that\u0027s a bit of a mouthful. Maybe extract this part of the expression into a boolean variable, and put a comment on it linking to a bug number?",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 85
+      },
+      "revId": "0bf8b466d745175f97e1563958d0ae5971a42895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
