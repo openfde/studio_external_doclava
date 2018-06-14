@@ -36,8 +36,9 @@ public class SeeTagInfo extends TagInfo {
   protected LinkReference linkReference() {
     if (mLink == null) {
       mLink =
-          LinkReference.parse(text(), mBase, position(), (!"@see".equals(name()))
-              && (mBase != null ? mBase.checkLevel() : true));
+          LinkReference.parse(text(), mBase, position(),
+               !("@see".equals(name()) && position().file.contains("frameworks/base")) &&
+                  (mBase != null ? mBase.checkLevel() : true));
     }
     return mLink;
   }
