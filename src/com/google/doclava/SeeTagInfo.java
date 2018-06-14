@@ -35,8 +35,12 @@ public class SeeTagInfo extends TagInfo {
 
   protected LinkReference linkReference() {
     if (mLink == null) {
+      // If this is a @see reference in frameworks/base, suppress errors about broken references.
+      // Outside of frameworks, all such errors have been fixed, see b/80570421.
+      boolean suppressableSeeReference =
+          "@see".equals(name()) && position().file.startsWith("frameworks/");
       mLink =
-          LinkReference.parse(text(), mBase, position(), (!"@see".equals(name()))
+          LinkReference.parse(text(), mBase, position(), !suppressableSeeReference
               && (mBase != null ? mBase.checkLevel() : true));
     }
     return mLink;
