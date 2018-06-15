@@ -1,0 +1,7 @@
+Build-Cop-Override+1: Nicolas Geoffray <ngeoffray@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Pete Gillin <peteg@google.com>
+Submitted-at: Fri, 15 Jun 2018 16:00:32 +0000
+Reviewed-on: https://android-review.googlesource.com/705744
+Project: platform/external/doclava
+Branch: refs/heads/master
