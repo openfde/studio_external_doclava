@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c97c317_7eec4a58",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1203210
+      },
+      "writtenOn": "2018-06-29T11:05:10Z",
+      "side": 1,
+      "message": "Can you pull the body of the lambda that starts on this line out into a method? I think it would make things more readable. For one thing, this lambda is 15 lines long (EJ says you should avoid lambdas more than \"a few\" lines long). And for another thing, you currently have triply-nested lambdas, which mean the reader has to keep a whole bunch of stuff in their mental stack to understand it.",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5c741d3_9fa06cf5",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1203210
+      },
+      "writtenOn": "2018-06-29T11:05:10Z",
+      "side": 1,
+      "message": "Can you just do println(pos), or are you worried about whether the line separator might be wrong?",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
