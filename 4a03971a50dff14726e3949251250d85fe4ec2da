@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f443de87_7334d08a",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-06-29T15:15:42Z",
+      "side": 1,
+      "message": "I originally wrote this as a regular for loop, which is perhaps how it ended up like this. I\u0027ve not used java streams much yet to tend to get excited by them :)\n\nI can change it back to a normal for loop if you prefer? That should address your readability concerns, without splitting up the code which would in my opinion not help readability.\n\nWDYT?",
+      "parentUuid": "4c97c317_7eec4a58",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5c741d3_9fa06cf5",
         "filename": "src/com/google/doclava/Stubs.java",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-06-29T11:05:10Z",
       "side": 1,
       "message": "Can you just do println(pos), or are you worried about whether the line separator might be wrong?",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d4f38cd_6009624e",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-06-29T15:15:42Z",
+      "side": 1,
+      "message": "Nope, I just didn\u0027t occur to me to use println :)",
+      "parentUuid": "b5c741d3_9fa06cf5",
       "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
