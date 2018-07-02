@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "fe4ccacb_a193a5ef",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-07-02T12:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e508fa24_ea93a554",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5c741d3_9fa06cf5",
         "filename": "src/com/google/doclava/Stubs.java",
         "patchSetId": 1
@@ -105,6 +123,24 @@
       "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5faa1294_6ff6769c",
+        "filename": "src/com/google/doclava/Stubs.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-07-02T12:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8201f76_0b6a7546",
+      "revId": "4a03971a50dff14726e3949251250d85fe4ec2da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
