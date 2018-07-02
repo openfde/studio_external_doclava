@@ -423,7 +423,8 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
    * constructors and methods.
    */
   private ClassInfo createDeltaClass(ClassInfo original,
-      ArrayList<MethodInfo> constructors, ArrayList<MethodInfo> methods) {
+      ArrayList<MethodInfo> constructors, ArrayList<MethodInfo> methods,
+          ArrayList<FieldInfo> fields) {
     ArrayList<FieldInfo> emptyFields = new ArrayList<>();
     ArrayList<ClassInfo> emptyClasses = new ArrayList<>();
     ArrayList<TypeInfo> emptyTypes = new ArrayList<>();
@@ -458,7 +459,7 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
     }
     ret.init(original.type(), interfaces, interfaceTypes, innerClasses,
         constructors, methods, annotationElements,
-        emptyFields /* fields */, emptyFields /* enum */,
+        fields /* fields */, emptyFields /* enum */,
         original.containingPackage(), original.containingClass(), original.superclass(),
         original.superclassType(), annotations);
     return ret;
@@ -496,6 +497,7 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
     for (ClassInfo cInfo : mClasses.values()) {
       ArrayList<MethodInfo> newClsApis = null;
       ArrayList<MethodInfo> newClsCtors = null;
+      ArrayList<FieldInfo> newClsFields = null;
 
       // TODO: Add support for matching inner classes (e.g, something like
       //  example.Type.* should match example.Type.InnerType)
@@ -507,14 +509,16 @@ public class PackageInfo extends DocInfo implements ContainerInfo {
         if (diffMode) {
           newClsApis = new ArrayList<>();
           newClsCtors = new ArrayList<>();
+          newClsFields = new ArrayList<>();
         }
-        if (!cInfo.isConsistent(pInfo.mClasses.get(cInfo.name()), newClsCtors, newClsApis)) {
+        if (!cInfo.isConsistent(pInfo.mClasses.get(cInfo.name()), newClsCtors, newClsApis,
+                newClsFields)) {
           consistent = false;
         }
         // if we are in diff mode, add class to list if there's new ctor or new apis
-        if (diffMode && !(newClsCtors.isEmpty() && newClsApis.isEmpty())) {
-          // generate a "delta" class with only added methods and constructors, but no fields etc
-          ClassInfo deltaClsInfo = createDeltaClass(cInfo, newClsCtors, newClsApis);
+        if (diffMode && !(newClsCtors.isEmpty() && newClsApis.isEmpty()
+                && newClsFields.isEmpty())) {
+          ClassInfo deltaClsInfo = createDeltaClass(cInfo, newClsCtors, newClsApis, newClsFields);
           clsInfoDiff.add(deltaClsInfo);
         }
       } else {

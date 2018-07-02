@@ -2132,12 +2132,13 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
   }
 
   public boolean isConsistent(ClassInfo cl) {
-    return isConsistent(cl, null, null);
+    return isConsistent(cl, null, null, null);
   }
 
-  public boolean isConsistent(ClassInfo cl, List<MethodInfo> newCtors, List<MethodInfo> newMethods) {
+  public boolean isConsistent(ClassInfo cl, List<MethodInfo> newCtors, List<MethodInfo> newMethods,
+          List<FieldInfo> newFields) {
     boolean consistent = true;
-    boolean diffMode = (newCtors != null) && (newMethods != null);
+    boolean diffMode = (newCtors != null) && (newMethods != null) && (newFields != null);
 
     if (isInterface() != cl.isInterface()) {
       Errors.error(Errors.CHANGED_CLASS, cl.position(), "Class " + cl.qualifiedName()
@@ -2258,6 +2259,9 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
       if (!mApiCheckFields.containsKey(mInfo.name())) {
         Errors.error(Errors.ADDED_FIELD, mInfo.position(), "Added public field "
             + mInfo.qualifiedName());
+        if (diffMode) {
+          newFields.add(mInfo);
+        }
         consistent = false;
       }
     }
@@ -2284,6 +2288,9 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
             + info.qualifiedName());
         consistent = false;
       }
+    }
+    if (diffMode) {
+      Collections.sort(newFields, FieldInfo.comparator);
     }
 
     if (mIsAbstract != cl.mIsAbstract) {
