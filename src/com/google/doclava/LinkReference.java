@@ -16,6 +16,7 @@
 
 package com.google.doclava;
 
+import java.util.function.IntPredicate;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.util.ArrayList;
@@ -416,8 +417,13 @@ public class LinkReference {
 
     if (result.href == null && !skipHref) {
       if (printOnErrors && (base == null || base.checkLevel())) {
-        Errors.error(Errors.UNRESOLVED_LINK, pos, "Unresolved link/see tag \"" + text.trim()
-            + "\" in " + ((base != null) ? base.qualifiedName() : "[null]"));
+        String tag = text.trim();
+        String message = "Unresolved link/see tag \"" + tag
+                + "\" in " + ((base != null) ? base.qualifiedName() : "[null]");
+        if (tag.chars().noneMatch(Character::isLowerCase)) {
+          message += ". Is this a field reference which should have been prefixed with #, eg. #" + tag + "?";
+        }
+        Errors.error(Errors.UNRESOLVED_LINK, pos, message);
       }
       result.makeError();
     } else if (result.memberInfo != null && !result.memberInfo.checkLevel()) {
