@@ -16,6 +16,24 @@
       "revId": "1152d9c4f75b70c7d4c02e6b87a4c8abbf19fe87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0de092_deac1851",
+        "filename": "src/com/google/doclava/Doclava.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1136354
+      },
+      "writtenOn": "2018-10-02T23:56:56Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "9a2a18fe_c8d5af4a",
+      "revId": "1152d9c4f75b70c7d4c02e6b87a4c8abbf19fe87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
