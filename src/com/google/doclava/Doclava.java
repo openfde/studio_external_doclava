@@ -574,10 +574,6 @@ public class Doclava {
 
     Errors.printErrors();
 
-    long time = System.nanoTime() - startTime;
-    System.out.println("DroidDoc took " + (time / 1000000000) + " sec. to write docs to "
-        + outputPathBase );
-
     return !Errors.hadError;
   }
 
