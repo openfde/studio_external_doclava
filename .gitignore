@@ -4,3 +4,7 @@ build
 .project
 .settings
 *.iml
+/.idea
+unbundled-build
+out
+.DS_Store
