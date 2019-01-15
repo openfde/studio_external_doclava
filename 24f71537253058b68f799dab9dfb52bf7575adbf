@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6babff3b_8f6572be",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1005273
+      },
+      "writtenOn": "2019-01-15T17:16:14Z",
+      "side": 1,
+      "message": "Please move me to the bottom and add a comment that I should be used only to review changes for files in the res/ directory and src/Doclava.java (which is a small fraction of the code in here).",
+      "revId": "24f71537253058b68f799dab9dfb52bf7575adbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
