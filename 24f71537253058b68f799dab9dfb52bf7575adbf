@@ -16,6 +16,24 @@
       "revId": "24f71537253058b68f799dab9dfb52bf7575adbf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed785dfc_d4bd219d",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2019-01-15T17:52:53Z",
+      "side": 1,
+      "message": "Done. For finer separation of ownership, please add OWNERS in subdirectory or use the \"per-file *.java\" syntax.",
+      "parentUuid": "6babff3b_8f6572be",
+      "revId": "24f71537253058b68f799dab9dfb52bf7575adbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
