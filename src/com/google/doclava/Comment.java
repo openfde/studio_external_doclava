@@ -45,6 +45,7 @@ public class Comment {
           "@implNote",
           "@implSpec",
           "@usesMathJax",
+          "@deprecatedSince",
       }));
 
   public Comment(String text, ContainerInfo base, SourcePositionInfo sp) {
