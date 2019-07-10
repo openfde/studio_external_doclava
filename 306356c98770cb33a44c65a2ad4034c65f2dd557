@@ -22,6 +22,30 @@
       "revId": "306356c98770cb33a44c65a2ad4034c65f2dd557",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e58c52_77b12818",
+        "filename": "src/com/google/doclava/Comment.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1470382
+      },
+      "writtenOn": "2019-07-10T14:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072a50e8_fabbce4e",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 46
+      },
+      "revId": "306356c98770cb33a44c65a2ad4034c65f2dd557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
