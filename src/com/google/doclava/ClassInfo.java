@@ -110,6 +110,7 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
       mQualifiedName = qualifiedName;
       mNameParts = name.split("\\.");
       mClass = cl;
+      mInnerClasses = new ArrayList<>();
   }
 
   public void initialize(String rawCommentText, SourcePositionInfo position,
@@ -1780,10 +1781,16 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
   }
 
   public ClassInfo findClass(String className) {
+    if (mClass == null) {
+      return null;
+    }
     return Converter.obtainClass(mClass.findClass(className));
   }
 
   public ClassInfo findInnerClass(String className) {
+    if (mClass == null) {
+      return null;
+    }
     // ClassDoc.findClass won't find inner classes. To deal with that,
     // we try what they gave us first, but if that didn't work, then
     // we see if there are any periods in className, and start searching

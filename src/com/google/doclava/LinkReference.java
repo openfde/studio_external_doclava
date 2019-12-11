@@ -80,6 +80,7 @@ public class LinkReference {
    */
   public static LinkReference parse(String text, ContainerInfo base, SourcePositionInfo pos,
       boolean printOnErrors) {
+    System.out.println("LinkReference.parse(\"" + text + "\", " + base + ", " + pos + ")");
     LinkReference result = new LinkReference();
     result.text = text;
 
