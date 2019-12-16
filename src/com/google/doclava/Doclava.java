@@ -18,12 +18,15 @@ package com.google.doclava;
 
 import com.google.clearsilver.jsilver.JSilver;
 import com.google.clearsilver.jsilver.data.Data;
+import com.google.clearsilver.jsilver.data.DefaultData;
 import com.google.clearsilver.jsilver.resourceloader.ClassResourceLoader;
 import com.google.clearsilver.jsilver.resourceloader.CompositeResourceLoader;
 import com.google.clearsilver.jsilver.resourceloader.FileSystemResourceLoader;
 import com.google.clearsilver.jsilver.resourceloader.ResourceLoader;
 
 import com.sun.javadoc.*;
+
+import org.clearsilver.ClearsilverFactory;
 
 import java.util.*;
 import java.util.jar.JarFile;
@@ -114,6 +117,7 @@ public class Doclava {
   public static boolean includeAssets = true;
   public static boolean includeDefaultAssets = true;
   private static boolean generateDocs = true;
+  private static boolean experimentalResolveLink = false;
   private static boolean parseComments = false;
   private static String yamlNavFile = null;
   public static boolean documentAnnotations = false;
@@ -326,6 +330,8 @@ public class Doclava {
         apiMappingFile = a[1];
       } else if (a[0].equals("-nodocs")) {
         generateDocs = false;
+      } else if (a[0].equals("-experimentalResolveLink")) {
+        experimentalResolveLink = true;
       } else if (a[0].equals("-noassets")) {
         includeAssets = false;
       } else if (a[0].equals("-nodefaultassets")) {
@@ -421,6 +427,49 @@ public class Doclava {
 
     // Set up the data structures
     Converter.makeInfo(r);
+
+    if (experimentalResolveLink) {
+
+      ClearPage.addBundledTemplateDir("assets/customizations");
+      ClearPage.addBundledTemplateDir("assets/templates");
+
+      List<ResourceLoader> resourceLoaders = new ArrayList<ResourceLoader>();
+      List<String> templates = ClearPage.getTemplateDirs();
+      for (String tmpl : templates) {
+        resourceLoaders.add(new FileSystemResourceLoader(tmpl));
+      }
+      // If no custom template path is provided, and this is a devsite build,
+      // then use the bundled templates-sdk/ files by default
+      if (templates.isEmpty() && devsite) {
+        resourceLoaders.add(new ClassResourceLoader(Doclava.class, "/assets/templates-sdk"));
+      }
+
+      templates = ClearPage.getBundledTemplateDirs();
+      for (String tmpl : templates) {
+        // TODO - remove commented line - it's here for debugging purposes
+        //  resourceLoaders.add(new FileSystemResourceLoader("/Volumes/Android/master/external/doclava/res/" + tmpl));
+        resourceLoaders.add(new ClassResourceLoader(Doclava.class, '/'+tmpl));
+      }
+
+      ResourceLoader compositeResourceLoader = new CompositeResourceLoader(resourceLoaders);
+      jSilver = new JSilver(compositeResourceLoader);
+
+      if (!Doclava.readTemplateSettings()) {
+        return false;
+      }
+
+      ClassInfo definedIn = Converter.obtainClass("java.net.NetworkInterface");
+      Comment c = new Comment("Something about {@link android.app.Service#onStart} yeah {@code code}", null, new SourcePositionInfo("dummy.java", 1, 1));
+      TagInfo[] tags = c.tags();
+      Data data = jSilver.createData();
+      TagInfo.makeHDF(data, "root", tags);
+      printHdf(data, "");
+
+      for (String template : templates) {
+        System.out.println("Template: " + template);
+      }
+
+    }
 
     if (generateDocs) {
       ClearPage.addBundledTemplateDir("assets/customizations");
@@ -617,6 +666,17 @@ public class Doclava {
       i++;
     }
     return true;
+  }
+
+  private static void printHdf(Data data, String indent) {
+    System.out.println(indent + "path: " + data.getFullPath());
+    System.out.println(indent + "value: " + data.getValue());
+    for (Map.Entry<String, String> e : data.getAttributes()) {
+      System.out.println(indent + "  " + e.getKey() + ": " + e.getValue());
+    }
+    for (Data child : data.getChildren()) {
+      printHdf(child, indent + "  ");
+    }
   }
 
     private static boolean readKnownTagsFiles(HashSet<String> knownTags,
@@ -897,6 +957,9 @@ public class Doclava {
     if (option.equals("-apiMapping")) {
       return 2;
     }
+    if (option.equals("-experimentalResolveLink")) {
+      return 1;
+    }
     if (option.equals("-nodocs")) {
       return 1;
     }
@@ -977,16 +1040,6 @@ public class Doclava {
     }
 
     return true;
-  }
-
-  public static Data makeHDF() {
-    Data data = jSilver.createData();
-
-    for (String[] p : mHDFData) {
-      data.setValue(p[0], p[1]);
-    }
-
-    return data;
   }
 
   public static Data makePackageHDF() {
@@ -1074,6 +1127,16 @@ public class Doclava {
     }
 
     sinceTagger.writeVersionNames(data);
+    return data;
+  }
+
+  public static Data makeHDF() {
+    Data data = jSilver.createData();
+
+    for (String[] p : mHDFData) {
+      data.setValue(p[0], p[1]);
+    }
+
     return data;
   }
 

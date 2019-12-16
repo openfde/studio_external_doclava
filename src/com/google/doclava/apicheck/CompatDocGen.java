@@ -39,7 +39,7 @@ public class CompatDocGen {
         InputStream in = new FileInputStream(new File(apiXml));
         ApiInfo apiInfo = XmlApiFile.parseApi(in);
         ClassInfo definedIn = apiInfo.findClass("java.net.NetworkInterface");
-        Comment c = new Comment("Something about {@link android.app.Activity#onResume()} yeah", definedIn, new SourcePositionInfo("dummy.java", 1, 1));
+        Comment c = new Comment("Something about {@link android.app.Service} yeah", definedIn, new SourcePositionInfo("dummy.java", 1, 1));
         TagInfo[] tags = c.tags();
         System.out.println("Tags: " + tags.length);
         for (TagInfo tag : tags) {
