@@ -34,6 +34,24 @@
       "revId": "ecf70c2fbbff22d171b7f7530efa52d14518ba75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3c6b29b_625d6a0b",
+        "filename": "build.gradle",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1137668
+      },
+      "writtenOn": "2020-02-14T20:11:26Z",
+      "side": 1,
+      "message": "Oh ok. Could we assert that it\u0027s nonempty and/or comment that that\u0027s where it comes from? Since tecnically another project could try to use doclava",
+      "parentUuid": "bc49b72d_edb068fe",
+      "revId": "ecf70c2fbbff22d171b7f7530efa52d14518ba75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
