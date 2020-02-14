@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bffec652_2df45354",
+        "filename": "build.gradle",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1137668
+      },
+      "writtenOn": "2020-02-14T20:01:59Z",
+      "side": 1,
+      "message": "Where does this come from?",
+      "revId": "ecf70c2fbbff22d171b7f7530efa52d14518ba75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
