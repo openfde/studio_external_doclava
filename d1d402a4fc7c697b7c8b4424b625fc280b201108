@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d89006e_603a277a",
+        "filename": "build.gradle",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1137668
+      },
+      "writtenOn": "2020-03-20T17:34:50Z",
+      "side": 1,
+      "message": "\"8\"?",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "d1d402a4fc7c697b7c8b4424b625fc280b201108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
