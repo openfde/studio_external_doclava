@@ -22,6 +22,30 @@
       "revId": "d1d402a4fc7c697b7c8b4424b625fc280b201108",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db93ee69_4ff0c2c9",
+        "filename": "build.gradle",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2020-03-20T18:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d89006e_603a277a",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "d1d402a4fc7c697b7c8b4424b625fc280b201108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
