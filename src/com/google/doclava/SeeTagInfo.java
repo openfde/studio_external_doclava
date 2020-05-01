@@ -36,7 +36,7 @@ public class SeeTagInfo extends TagInfo {
   protected LinkReference linkReference() {
     if (mLink == null) {
       mLink =  LinkReference.parse(text(), mBase, position(),
-          mBase != null ? mBase.checkLevel() : true);
+          !Doclava.SUPPRESS_REFERENCE_ERRORS && (mBase != null ? mBase.checkLevel() : true));
     }
     return mLink;
   }
