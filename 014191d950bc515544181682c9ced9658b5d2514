@@ -22,6 +22,30 @@
       "revId": "014191d950bc515544181682c9ced9658b5d2514",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080ac29d_655c06e1",
+        "filename": "build.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1137668
+      },
+      "writtenOn": "2020-05-26T19:19:31Z",
+      "side": 1,
+      "message": "I believe that `tasks` refers to `project.tasks`, so tasks in other projects shouldn\u0027t be affected\n\nI don\u0027t believe that included builds (like Doclava) can affected the logic of their including builds (like AndroidX) other than by exporting artifacts\n\nThoughts about changing \"tasks.withType\" into \"project.tasks.withType\"?",
+      "parentUuid": "0cd18d0c_79bf9dd7",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "014191d950bc515544181682c9ced9658b5d2514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
