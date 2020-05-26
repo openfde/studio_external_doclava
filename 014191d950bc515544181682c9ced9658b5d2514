@@ -46,6 +46,30 @@
       "revId": "014191d950bc515544181682c9ced9658b5d2514",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c89efd1_106c0102",
+        "filename": "build.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1520332
+      },
+      "writtenOn": "2020-05-26T19:28:58Z",
+      "side": 1,
+      "message": "Oops, nvm. I noticed the path was root-level build.gradle, but not that the repo was external/doclava",
+      "parentUuid": "080ac29d_655c06e1",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "014191d950bc515544181682c9ced9658b5d2514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
