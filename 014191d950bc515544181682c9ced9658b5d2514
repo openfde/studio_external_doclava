@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cd18d0c_79bf9dd7",
+        "filename": "build.gradle",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1520332
+      },
+      "writtenOn": "2020-05-26T18:41:25Z",
+      "side": 1,
+      "message": "This is a very broad suppression not limited to doclava (if I\u0027m interpreting this correctly), which feels kind of unsafe to me.",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "014191d950bc515544181682c9ced9658b5d2514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
