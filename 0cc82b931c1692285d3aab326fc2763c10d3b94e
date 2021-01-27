@@ -1,0 +1,9 @@
+Open-Source-Licensing+2: Bob Badour <bbadour@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Code-Review+2: Dirk Dougherty <ddougherty@google.com>
+Presubmit-Verified+2: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Bob Badour <bbadour@google.com>
+Submitted-at: Wed, 27 Jan 2021 22:00:58 +0000
+Reviewed-on: https://android-review.googlesource.com/c/platform/external/doclava/+/1556998
+Project: platform/external/doclava
+Branch: refs/heads/master
