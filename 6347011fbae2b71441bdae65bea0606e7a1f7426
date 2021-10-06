@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827a2f0d_86a2556e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1005273
+      },
+      "writtenOn": "2021-10-06T23:19:55Z",
+      "side": 1,
+      "message": "LGTM but I\u0027ve been away from Doclava a long time now.",
+      "revId": "6347011fbae2b71441bdae65bea0606e7a1f7426",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
