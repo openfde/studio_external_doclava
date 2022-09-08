@@ -273,7 +273,7 @@ if:reference.apilevels && obj.since ?><?cs
       else
         ?><a href="<?cs var:toroot ?>guide/topics/manifest/uses-sdk-element.html#ApiLevels">API level<?cs
       /if ?> <?cs
-    var:obj.since ?></a><?cs
+    var:obj.since ?></a><?cs if:obj.sdkextinfo ?> (<?cs var:obj.sdkextinfo ?>)<?cs /if ?><?cs
   else ?><a data-version-added="<?cs var:obj.since ?>" href="<?cs var:toroot ?>preview/"><b>Added in Android <?cs
     var:obj.since ?></b></a><?cs
   /if?><?cs
