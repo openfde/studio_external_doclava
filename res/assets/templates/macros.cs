@@ -273,9 +273,9 @@ if:reference.apilevels && obj.since ?><?cs
       else
         ?><a href="<?cs var:toroot ?>guide/topics/manifest/uses-sdk-element.html#ApiLevels">API level<?cs
       /if ?> <?cs
-    var:obj.since ?></a><?cs
+    var:obj.since ?></a><?cs if:string.slice(obj.from,0,1) > 0 ?> [<?cs var:obj.from ?>]<?cs /if ?><?cs
   else ?><a data-version-added="<?cs var:obj.since ?>" href="<?cs var:toroot ?>preview/"><b>Added in Android <?cs
-    var:obj.since ?></b></a><?cs
+    var:obj.since ?></b></a><?cs if:string.slice(obj.from,0,1) > 0 ?> [<?cs var:obj.from ?>]<?cs /if ?><?cs
   /if?><?cs
 /if ?>
   <?cs if:obj.deprecatedsince ?><?cs

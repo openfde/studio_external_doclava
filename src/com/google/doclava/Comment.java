@@ -35,6 +35,7 @@ public class Comment {
           "@since",
           //value is an Android API level (set automatically by metalava)
           "@apiSince",
+          "@apiFrom",
           "@deprecated",
           //value is an Android API level (set automatically by metalava)
           "@deprecatedSince",
@@ -333,6 +334,8 @@ public class Comment {
       mParamTagsList.add(new ParamTagInfo("@param", "@param", text, mBase, pos));
     } else if (name.equals("@apiSince")) {
       setApiSince(text);
+    } else if (name.equals("@apiFrom")) {
+      setApiFrom(text);
     } else if (name.equals("@deprecatedSince")) {
       setDeprecatedSince(text);
     } else if (name.equals("@see")) {
@@ -562,6 +565,17 @@ public class Comment {
     return mApiSince;
   }
 
+  public void setApiFrom(String from) {
+    if (from != null) {
+      from = from.trim();
+    }
+    mApiFrom = from;
+  }
+
+  public String getApiFrom() {
+    return mApiFrom;
+  }
+
   public boolean isDocOnly() {
     if (mDocOnly == null) {
       mDocOnly = (mText != null) && (mText.indexOf("@doconly") >= 0);
@@ -639,6 +653,7 @@ public class Comment {
   Boolean mDeprecated = null;
   String mDeprecatedSince;
   String mApiSince;
+  String mApiFrom;
   String mText;
   ContainerInfo mBase;
   SourcePositionInfo mPosition;
