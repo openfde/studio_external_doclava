@@ -107,6 +107,17 @@ public abstract class DocInfo {
     return mSince;
   }
 
+  public void setSdkExtInfo(String sdkextinfo) {
+    mSdkExtInfo = sdkextinfo;
+  }
+
+  public String getSdkExtInfo() {
+    if (Doclava.METALAVA_API_SINCE) {
+      mSdkExtInfo = comment().getSdkExtInfo();
+    }
+    return mSdkExtInfo;
+  }
+
   /**
    * Sets the artifact in which the class resides.
    * <p>
@@ -168,6 +179,7 @@ public abstract class DocInfo {
   Comment mComment;
   SourcePositionInfo mPosition;
   private String mSince;
+  private String mSdkExtInfo;
   private String mArtifact;
   private String mDeprecatedSince;
   private Set<FederatedSite> mFederatedReferences = new LinkedHashSet<FederatedSite>();
