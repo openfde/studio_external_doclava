@@ -35,6 +35,7 @@ public class Comment {
           "@since",
           //value is an Android API level (set automatically by metalava)
           "@apiSince",
+          "@sdkExtInfo",
           "@deprecated",
           //value is an Android API level (set automatically by metalava)
           "@deprecatedSince",
@@ -333,6 +334,15 @@ public class Comment {
       mParamTagsList.add(new ParamTagInfo("@param", "@param", text, mBase, pos));
     } else if (name.equals("@apiSince")) {
       setApiSince(text);
+    } else if (name.equals("@sdkExtInfo")) {
+      // TODO: transform "(sdk=<int>, version=<int>)" to a suitable internal format
+      //
+      // api-versions.xml contains more data about SDKs in the form of <sdk> tags, like a mapping
+      // from the SDK int to a short name; more data can be added to the <sdk> if needed
+
+      // TODO: an element may have multiple @sdkExtInfo tags (one per SDK)
+      // setSdkExtInfo needs to append to existing data, not overwrite existing data
+      setSdkExtInfo(text);
     } else if (name.equals("@deprecatedSince")) {
       setDeprecatedSince(text);
     } else if (name.equals("@see")) {
@@ -562,6 +572,17 @@ public class Comment {
     return mApiSince;
   }
 
+  public void setSdkExtInfo(String sdkextinfo) {
+    if (sdkextinfo != null) {
+      sdkextinfo = sdkextinfo.trim();
+    }
+    mSdkExtInfo = sdkextinfo;
+  }
+
+  public String getSdkExtInfo() {
+    return mSdkExtInfo;
+  }
+
   public boolean isDocOnly() {
     if (mDocOnly == null) {
       mDocOnly = (mText != null) && (mText.indexOf("@doconly") >= 0);
@@ -639,6 +660,7 @@ public class Comment {
   Boolean mDeprecated = null;
   String mDeprecatedSince;
   String mApiSince;
+  String mSdkExtInfo;
   String mText;
   ContainerInfo mBase;
   SourcePositionInfo mPosition;
