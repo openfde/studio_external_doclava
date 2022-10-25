@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3de7fa3_a34f3ba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-10-25T15:48:37Z",
+      "side": 1,
+      "message": "Proof of concept for parsing SDK ext data from metalava. Not to be submitted.",
+      "revId": "4383137d47159bfd354a835cb04322eb4c327daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
