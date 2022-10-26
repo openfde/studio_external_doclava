@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c242b7_5a9e6e35",
+        "filename": "src/com/google/stubdoclet/StubDoclet.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1373934
+      },
+      "writtenOn": "2022-10-26T16:45:22Z",
+      "side": 1,
+      "message": "Should be 0",
+      "revId": "963df14642e21a9dc6ec66999c0a86d452731a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7b3679_8abb390b",
+        "filename": "src/com/google/stubdoclet/StubDoclet.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1373934
+      },
+      "writtenOn": "2022-10-26T16:45:22Z",
+      "side": 1,
+      "message": "Should be 0",
+      "revId": "963df14642e21a9dc6ec66999c0a86d452731a47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
