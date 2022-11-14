@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd16be4_81ca8d10",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-14T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b3d325_fe956240",
+      "range": {
+        "startLine": 276,
+        "startChar": 63,
+        "endLine": 276,
+        "endChar": 90
+      },
+      "revId": "c20db08ef01882f6afed68bc20a6c0caf209134a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea51ed4f_edb2dc6a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-14T17:40:57Z",
       "side": 1,
       "message": "add link here as well",
+      "range": {
+        "startLine": 278,
+        "startChar": 67,
+        "endLine": 278,
+        "endChar": 94
+      },
+      "revId": "c20db08ef01882f6afed68bc20a6c0caf209134a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc91112_fca81567",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-14T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea51ed4f_edb2dc6a",
       "range": {
         "startLine": 278,
         "startChar": 67,
