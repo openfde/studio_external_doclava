@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b3d325_fe956240",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1010117
+      },
+      "writtenOn": "2022-11-14T17:40:57Z",
+      "side": 1,
+      "message": "add link as \u003ca href\u003d\"\u003c?cs var:toroot ?\u003esdkExtensions\"\u003e\u003c?cs var:obj.sdkextsince ?\u003e\u003c/a\u003e\n\nWe\u0027ll add a redirect for this in another CL, so that this will take people to the right location once we\u0027ve added the docs.",
+      "range": {
+        "startLine": 276,
+        "startChar": 63,
+        "endLine": 276,
+        "endChar": 90
+      },
+      "revId": "c20db08ef01882f6afed68bc20a6c0caf209134a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea51ed4f_edb2dc6a",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1010117
+      },
+      "writtenOn": "2022-11-14T17:40:57Z",
+      "side": 1,
+      "message": "add link here as well",
+      "range": {
+        "startLine": 278,
+        "startChar": 67,
+        "endLine": 278,
+        "endChar": 94
+      },
+      "revId": "c20db08ef01882f6afed68bc20a6c0caf209134a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
