@@ -16,6 +16,24 @@
       "message": "@ddougherty@google.com is the appropriate review now-days, but I have one suggestion: Can you make the new text link to an explanation for extensions? That\u0027s a nice feature of the current \"API Level\" text: if you don\u0027t know what that means, you click it for an explanation. And I haven\u0027t worked on Android in a while so I have no idea what this extension version is all about; it\u0027d be really helpful if it linked to a page that explains why the API has two different versions.",
       "revId": "3c3448def8baf06d16ab260d685643154ee10a1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffb415b_7db06e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-14T06:54:47Z",
+      "side": 1,
+      "message": "Thanks for the feedback. Links are planned, and will be introduced in a follow-up CL (when we have something to link to).",
+      "parentUuid": "9c516405_c5108ec7",
+      "revId": "3c3448def8baf06d16ab260d685643154ee10a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
