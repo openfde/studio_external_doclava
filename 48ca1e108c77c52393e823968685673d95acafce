@@ -22,6 +22,30 @@
       },
       "revId": "48ca1e108c77c52393e823968685673d95acafce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "569ac851_6578689a",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-16T12:48:15Z",
+      "side": 1,
+      "message": "Good point! Will be addressed in b/259367545",
+      "parentUuid": "582d1cb6_d15b2940",
+      "range": {
+        "startLine": 276,
+        "startChar": 55,
+        "endLine": 276,
+        "endChar": 59
+      },
+      "revId": "48ca1e108c77c52393e823968685673d95acafce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
