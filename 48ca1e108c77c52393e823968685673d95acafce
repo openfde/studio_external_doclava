@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582d1cb6_d15b2940",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-16T09:42:01Z",
+      "side": 1,
+      "message": "What if there is no dessert sdk int for it yet?",
+      "range": {
+        "startLine": 276,
+        "startChar": 55,
+        "endLine": 276,
+        "endChar": 59
+      },
+      "revId": "48ca1e108c77c52393e823968685673d95acafce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
