@@ -277,6 +277,9 @@ if:reference.apilevels && obj.since ?><?cs
   else ?><a data-version-added="<?cs var:obj.since ?>" href="<?cs var:toroot ?>preview/"><b>Added in Android <?cs
     var:obj.since ?></b></a><?cs if:obj.sdkextsince ?><br/>Also in <a href="<?cs var:toroot ?>sdkExtensions"><?cs var:obj.sdkextsince ?></a><?cs /if ?><?cs
   /if?><?cs
+elif:obj.sdkextsince ?>
+Added in <a href="<?cs var:toroot ?>sdkExtensions"><?cs var:obj.sdkextsince ?></a>
+<?cs
 /if ?>
   <?cs if:obj.deprecatedsince ?><?cs
     if:class.artifact ?><br>Deprecated in version <?cs var:obj.deprecatedsince ?><?cs
