@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de051a12_97d3600b",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-18T15:11:47Z",
+      "side": 1,
+      "message": "I double-checked locally and I can\u0027t see any issues with adding white space. Fixed the indent above as suggested.\n\nI\u0027m reluctant to reformatting unrelated lines in this CL. We can discuss doing so in a follow-up CL, and take a stab at all the .cs files in doclava.",
+      "parentUuid": "6879fbb5_bdee55b8",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9921ea3_5a48a14c",
         "filename": "res/assets/templates/macros.cs",
         "patchSetId": 1
@@ -85,6 +109,24 @@
       "writtenOn": "2022-11-18T11:55:37Z",
       "side": 1,
       "message": "Maybe add a comment here that this is the \"Not yet in an api level but is in an extension\" case",
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37713d52_470b32ad",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-18T15:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9921ea3_5a48a14c",
       "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -102,6 +144,24 @@
       "writtenOn": "2022-11-18T11:55:37Z",
       "side": 1,
       "message": "Indent 2?",
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc189d8_4097f225",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-18T15:11:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b30ee354_d9aa6126",
       "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
