@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6879fbb5_bdee55b8",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T12:07:12Z",
+      "side": 1,
+      "message": "There is whitespace in front of the \"Added\" on line 270, so I doubt it has any particularly weird effects in this case? If it does, it seems like we\u0027d probably want the same weird effect on line 270 and here? :)\n\nWe should also verify it doesn\u0027t break anything of course.",
+      "parentUuid": "47b94217_59706ed3",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9921ea3_5a48a14c",
         "filename": "res/assets/templates/macros.cs",
         "patchSetId": 1
