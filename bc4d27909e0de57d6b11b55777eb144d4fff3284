@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa82c18_3421ba70",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T11:55:37Z",
+      "side": 1,
+      "message": "Can we insert some line breaks here? Maybe one here and one in front of `Also`? Perhaps not logically part of this CL, but would make it easier to match against the new  it would make it match the below added code better",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9921ea3_5a48a14c",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T11:55:37Z",
+      "side": 1,
+      "message": "Maybe add a comment here that this is the \"Not yet in an api level but is in an extension\" case",
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30ee354_d9aa6126",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T11:55:37Z",
+      "side": 1,
+      "message": "Indent 2?",
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
