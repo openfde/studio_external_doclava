@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31de0738_5f6607ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T16:11:33Z",
+      "side": 1,
+      "message": "ditto 😊",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "6107e39ec8e43abb72d331db1b535b9cfafe58de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c8112a9_87f42f0c",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-11-18T16:11:33Z",
+      "side": 1,
+      "message": "I think \"the android SDK\" is a kind of confusing phrase , maybe \"named or finalized dessert\" ?",
+      "range": {
+        "startLine": 281,
+        "startChar": 60,
+        "endLine": 281,
+        "endChar": 75
+      },
+      "revId": "6107e39ec8e43abb72d331db1b535b9cfafe58de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
