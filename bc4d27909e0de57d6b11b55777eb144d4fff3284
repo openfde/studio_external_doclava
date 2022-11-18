@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47b94217_59706ed3",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-18T12:00:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure I dare to insert whitespace in HTML, sometimes it changes the layout in subtle ways.",
+      "parentUuid": "8fa82c18_3421ba70",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9921ea3_5a48a14c",
         "filename": "res/assets/templates/macros.cs",
         "patchSetId": 1
