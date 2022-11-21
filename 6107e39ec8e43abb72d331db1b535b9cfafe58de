@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0220af6_ce700fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-21T07:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31de0738_5f6607ec",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "6107e39ec8e43abb72d331db1b535b9cfafe58de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c8112a9_87f42f0c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-18T16:11:33Z",
       "side": 1,
       "message": "I think \"the android SDK\" is a kind of confusing phrase , maybe \"named or finalized dessert\" ?",
+      "range": {
+        "startLine": 281,
+        "startChar": 60,
+        "endLine": 281,
+        "endChar": 75
+      },
+      "revId": "6107e39ec8e43abb72d331db1b535b9cfafe58de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff630a3b_82cd0a0d",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-21T07:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c8112a9_87f42f0c",
       "range": {
         "startLine": 281,
         "startChar": 60,

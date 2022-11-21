@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebdb676_500493cc",
+        "filename": "res/assets/templates/macros.cs",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2022-11-21T07:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de051a12_97d3600b",
+      "range": {
+        "startLine": 278,
+        "startChar": 28,
+        "endLine": 278,
+        "endChar": 29
+      },
+      "revId": "bc4d27909e0de57d6b11b55777eb144d4fff3284",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9921ea3_5a48a14c",
