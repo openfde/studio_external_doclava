@@ -16,6 +16,23 @@
       "message": "The stub doclet is a temporary placeholder until b/260694901 gets resolved.",
       "revId": "5da5eba0affe8326d7b899de76c3d41c0fb2c920",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348a92d2_a35d3458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-01-29T16:40:20Z",
+      "side": 1,
+      "message": "Dirk, could you please have a look? I\u0027d like to finalize the Java 17 work which depends on having a compliant doclet implementation. We added a stub one until b/260694901 is finished (ETA for it is ~2 weeks from now).",
+      "revId": "5da5eba0affe8326d7b899de76c3d41c0fb2c920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
