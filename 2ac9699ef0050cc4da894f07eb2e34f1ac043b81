@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab34dcb_723f0ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-04-12T12:10:48Z",
+      "side": 1,
+      "message": "There was one failure where an `errorType` had been cached before, but not as an error (so the value in the cache is a `ClassDocImpl`). This caused the cast in `ErrorTypeImpl.create()` to throw. I fixed it by creating a new `ErrorTypeImpl` object, but it would be better to understand in the first place why this happens.",
+      "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
