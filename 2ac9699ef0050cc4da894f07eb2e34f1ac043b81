@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad7be7a_2e3e8737",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-04-17T10:23:02Z",
+      "side": 1,
+      "message": "Not really, it\u0027s just fixing an issue that we found as going along. I could go under 260694901.",
+      "parentUuid": "ba7ca9cc_16860c6c",
+      "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab34dcb_723f0ed2",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-04-17T10:05:12Z",
       "side": 1,
       "message": "Is it a bug on its own or expected?",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772c2ba9_be0ec237",
+        "filename": "doclet_adapter/src/main/java/com/google/doclava/javadoc/ErrorTypeImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-04-17T10:23:02Z",
+      "side": 1,
+      "message": "I\u0027ve seen it once and didn\u0027t really get to why the type is reported as a resolved class first, but error afterwards. I have not yet had the time to dive deeper into javadoc to see if it would be expected.",
+      "parentUuid": "c0870ad9_6945ad8f",
       "range": {
         "startLine": 55,
         "startChar": 11,
