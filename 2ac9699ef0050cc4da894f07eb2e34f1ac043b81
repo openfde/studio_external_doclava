@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7ca9cc_16860c6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1793992
+      },
+      "writtenOn": "2023-04-17T10:05:12Z",
+      "side": 1,
+      "message": "nit: Is there an assosiated bug?",
+      "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab34dcb_723f0ed2",
@@ -14,6 +31,29 @@
       "writtenOn": "2023-04-12T12:10:48Z",
       "side": 1,
       "message": "There was one failure where an `errorType` had been cached before, but not as an error (so the value in the cache is a `ClassDocImpl`). This caused the cast in `ErrorTypeImpl.create()` to throw. I fixed it by creating a new `ErrorTypeImpl` object, but it would be better to understand in the first place why this happens.",
+      "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0870ad9_6945ad8f",
+        "filename": "doclet_adapter/src/main/java/com/google/doclava/javadoc/ErrorTypeImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1793992
+      },
+      "writtenOn": "2023-04-17T10:05:12Z",
+      "side": 1,
+      "message": "Is it a bug on its own or expected?",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 28
+      },
       "revId": "2ac9699ef0050cc4da894f07eb2e34f1ac043b81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
