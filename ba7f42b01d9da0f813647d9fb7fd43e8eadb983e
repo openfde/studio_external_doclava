@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec33afc_a7bacd26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-06-06T09:37:49Z",
+      "side": 1,
+      "message": "Hi Liam, I applied in the end the suggested change for searching class in imports. I hope it\u0027s OK.",
+      "revId": "ba7f42b01d9da0f813647d9fb7fd43e8eadb983e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
