@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dede3218_e1c4d07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2023-07-30T11:11:13Z",
+      "side": 1,
+      "message": "This can only be submitted after ag/24245645.",
+      "revId": "f790a82c1e4cdb5c19fc82c37b18b3380bf954e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
