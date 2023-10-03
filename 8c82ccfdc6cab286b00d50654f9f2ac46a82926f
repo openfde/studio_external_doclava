@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0407c5a7_e924796b",
+        "filename": "src/com/google/doclava/Errors.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2023-10-03T15:42:21Z",
+      "side": 1,
+      "message": "There have been a time where the source position was not generated correctly. I think that is mostly fixed now, but you might encounter situations where it isn\u0027t.",
+      "range": {
+        "startLine": 182,
+        "startChar": 37,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "8c82ccfdc6cab286b00d50654f9f2ac46a82926f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
