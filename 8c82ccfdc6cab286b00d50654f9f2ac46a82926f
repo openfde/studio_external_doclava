@@ -22,6 +22,30 @@
       },
       "revId": "8c82ccfdc6cab286b00d50654f9f2ac46a82926f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc06c657_c686b908",
+        "filename": "src/com/google/doclava/Errors.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2023-10-04T07:43:44Z",
+      "side": 1,
+      "message": "Yes, it does appear to be wrong for tag positions within comments.",
+      "parentUuid": "0407c5a7_e924796b",
+      "range": {
+        "startLine": 182,
+        "startChar": 37,
+        "endLine": 182,
+        "endChar": 69
+      },
+      "revId": "8c82ccfdc6cab286b00d50654f9f2ac46a82926f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
