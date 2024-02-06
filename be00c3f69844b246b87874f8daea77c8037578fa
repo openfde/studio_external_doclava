@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fb493b1_3a23f713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-02-06T15:29:47Z",
+      "side": 1,
+      "message": "PTaL Liam - I found a case when using JDK 21 that the element kind was Class (the class was an annotation class). I think it\u0027s OK to accept Class here since the TypeElement gets passed down to the superclass (ClassDocImpl).",
+      "revId": "be00c3f69844b246b87874f8daea77c8037578fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
