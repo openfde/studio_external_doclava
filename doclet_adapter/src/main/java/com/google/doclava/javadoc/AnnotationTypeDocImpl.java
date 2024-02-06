@@ -43,7 +43,7 @@ class AnnotationTypeDocImpl extends ClassDocImpl implements AnnotationTypeDoc {
     private AnnotationTypeElementDoc[] elements;
 
     static AnnotationTypeDocImpl create(TypeElement e, Context context) {
-        if (e.getKind() != ElementKind.ANNOTATION_TYPE) {
+        if (e.getKind() != ElementKind.ANNOTATION_TYPE && e.getKind() != ElementKind.CLASS) {
             throw new IllegalArgumentException("Expected ElementKind.ANNOTATION_TYPE as first "
                     + "argument, but got " + e.getKind());
         }
