@@ -16,6 +16,23 @@
       "message": "PTaL Liam - I found a case when using JDK 21 that the element kind was Class (the class was an annotation class). I think it\u0027s OK to accept Class here since the TypeElement gets passed down to the superclass (ClassDocImpl).",
       "revId": "be00c3f69844b246b87874f8daea77c8037578fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ab9348_7f24a0dc",
+        "filename": "doclet_adapter/src/main/java/com/google/doclava/javadoc/AnnotationTypeDocImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1793992
+      },
+      "writtenOn": "2024-02-07T08:23:38Z",
+      "side": 1,
+      "message": "nit: error message should be fixed.",
+      "revId": "be00c3f69844b246b87874f8daea77c8037578fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
