@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "07d22f48_c3fad6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-02-07T17:41:17Z",
+      "side": 1,
+      "message": "No worries. Thank you for confirming it\u0027s OK.\n\nYeah, it is a bit strange, but couldn\u0027t figure out why it\u0027s reported as a `CLASS` type. The annotation that presented a problem was android.annotation.Nullable (https://cs.android.com/android/platform/superproject/main/+/main:frameworks/libs/modules-utils/java/android/annotation/Nullable.java?q\u003dNullable\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain). Overall it seems to work and it doesn\u0027t seem entirely wrong, though I\u0027d be less worried if `CLASS` wasn\u0027t reprted.",
+      "parentUuid": "426c2e82_dbc25fe9",
+      "revId": "be00c3f69844b246b87874f8daea77c8037578fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37ab9348_7f24a0dc",
         "filename": "doclet_adapter/src/main/java/com/google/doclava/javadoc/AnnotationTypeDocImpl.java",
         "patchSetId": 1
