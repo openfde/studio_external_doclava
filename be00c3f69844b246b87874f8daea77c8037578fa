@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "426c2e82_dbc25fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1084983
+      },
+      "writtenOn": "2024-02-07T17:27:27Z",
+      "side": 1,
+      "message": "Sorry for the slow response, this looks OK to me.\n\nIt is probably harmless, but does seem a bit surprising to see `CLASS` here instead of `ANNOTATION_TYPE`. Do you remember what the specific class you saw here was?",
+      "parentUuid": "5fb493b1_3a23f713",
+      "revId": "be00c3f69844b246b87874f8daea77c8037578fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37ab9348_7f24a0dc",
         "filename": "doclet_adapter/src/main/java/com/google/doclava/javadoc/AnnotationTypeDocImpl.java",
         "patchSetId": 1
