@@ -333,6 +333,8 @@ public class Comment {
       mInlineTagsList.add(new TextTagInfo("Text", "Text", text, pos));
     } else if (name.equals("@param")) {
       mParamTagsList.add(new ParamTagInfo("@param", "@param", text, mBase, pos));
+    } else if (name.equals("@since")){
+      mSinceTagsList.add(new ParsedTagInfo("@since", "@since", text, mBase, pos));
     } else if (name.equals("@apiSince")) {
       setApiSince(text);
     } else if (name.equals("@sdkExtSince")) {
@@ -494,6 +496,11 @@ public class Comment {
     return mReturnTags;
   }
 
+  public TagInfo[] sinceTags() {
+    init();
+    return mSinceTags;
+  }
+
   public TagInfo[] deprecatedTags() {
     init();
     return mDeprecatedTags;
@@ -627,6 +634,8 @@ public class Comment {
     mThrowsTags = mThrowsTagsList.toArray(ThrowsTagInfo.getArray(mThrowsTagsList.size()));
     mReturnTags = ParsedTagInfo.joinTags(
         mReturnTagsList.toArray(ParsedTagInfo.getArray(mReturnTagsList.size())));
+    mSinceTags = ParsedTagInfo.joinTags(
+        mSinceTagsList.toArray(ParsedTagInfo.getArray(mSinceTagsList.size())));
     mDeprecatedTags = ParsedTagInfo.joinTags(
         mDeprecatedTagsList.toArray(ParsedTagInfo.getArray(mDeprecatedTagsList.size())));
     mUndeprecateTags = mUndeprecateTagsList.toArray(TagInfo.getArray(mUndeprecateTagsList.size()));
@@ -641,6 +650,7 @@ public class Comment {
     mSeeTagsList = null;
     mThrowsTagsList = null;
     mReturnTagsList = null;
+    mSinceTagsList = null;
     mDeprecatedTagsList = null;
     mUndeprecateTagsList = null;
     mAttrTagsList = null;
@@ -670,6 +680,7 @@ public class Comment {
   ThrowsTagInfo[] mThrowsTags;
   TagInfo[] mBriefTags;
   TagInfo[] mReturnTags;
+  TagInfo[] mSinceTags;
   TagInfo[] mDeprecatedTags;
   TagInfo[] mUndeprecateTags;
   AttrTagInfo[] mAttrTags;
@@ -684,6 +695,7 @@ public class Comment {
   ArrayList<ThrowsTagInfo> mThrowsTagsList = new ArrayList<ThrowsTagInfo>();
   ArrayList<TagInfo> mBriefTagsList = new ArrayList<TagInfo>();
   ArrayList<ParsedTagInfo> mReturnTagsList = new ArrayList<ParsedTagInfo>();
+  ArrayList<ParsedTagInfo> mSinceTagsList = new ArrayList<ParsedTagInfo>();
   ArrayList<ParsedTagInfo> mDeprecatedTagsList = new ArrayList<ParsedTagInfo>();
   ArrayList<TagInfo> mUndeprecateTagsList = new ArrayList<TagInfo>();
   ArrayList<AttrTagInfo> mAttrTagsList = new ArrayList<AttrTagInfo>();

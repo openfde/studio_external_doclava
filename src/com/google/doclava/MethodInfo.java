@@ -557,6 +557,16 @@ public class MethodInfo extends MemberInfo implements AbstractMethodInfo, Resolv
     return result;
   }
 
+  public TagInfo[] sinceTags() {
+    TagInfo[] result = comment().sinceTags();
+    if (result.length == 0) {
+      if (mOverriddenMethod != null) {
+        result = mOverriddenMethod.sinceTags();
+      }
+    }
+    return result;
+  }
+
   public ArrayList<ParameterInfo> parameters() {
     return mParameters;
   }
@@ -626,6 +636,7 @@ public class MethodInfo extends MemberInfo implements AbstractMethodInfo, Resolv
     TagInfo.makeHDF(data, base + ".descr", inlineTags());
     TagInfo.makeHDF(data, base + ".descrAux", Doclava.auxSource.methodAuxTags(this));
     TagInfo.makeHDF(data, base + ".blockTags", blockTags());
+    TagInfo.makeHDF(data, base + ".sinces", sinceTags());
     TagInfo.makeHDF(data, base + ".deprecated", deprecatedTags());
     TagInfo.makeHDF(data, base + ".seeAlso", seeTags());
     data.setValue(base + ".since", getSince());

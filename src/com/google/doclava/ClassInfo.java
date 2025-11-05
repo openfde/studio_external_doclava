@@ -616,6 +616,10 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     return mIsDeprecated;
   }
 
+  public TagInfo[] sinceTags() {
+    return comment().sinceTags();
+  }
+
   public TagInfo[] deprecatedTags() {
     // Should we also do the interfaces?
     return comment().deprecatedTags();
@@ -1253,6 +1257,7 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     mTypeInfo.makeHDF(data, base + ".type");
     data.setValue(base + ".kind", this.kind());
     TagInfo.makeHDF(data, base + ".shortDescr", this.firstSentenceTags());
+    TagInfo.makeHDF(data, base + ".sinces", sinceTags());
     TagInfo.makeHDF(data, base + ".deprecated", deprecatedTags());
     data.setValue(base + ".since", getSince());
     data.setValue(base + ".sdkextsince", getSdkExtSince());
@@ -1359,6 +1364,7 @@ public class ClassInfo extends DocInfo implements ContainerInfo, Comparable, Sco
     TagInfo.makeHDF(data, "class.descr", inlineTags());
     TagInfo.makeHDF(data, "class.descrAux", Doclava.auxSource.classAuxTags(this));
     TagInfo.makeHDF(data, "class.seeAlso", comment().seeTags());
+    TagInfo.makeHDF(data, "class.since", sinceTags());
     TagInfo.makeHDF(data, "class.deprecated", deprecatedTags());
 
     // known subclasses
